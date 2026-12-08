@@ -261,6 +261,9 @@ def analyze(dataset: dict[str, Any], low_score: float = LOW_DEFAULT, good_score:
                 "name": info.get("name"),
                 "version": info.get("version"),
                 "score": score,
+                "repo": (info.get("repo") or {}).get("repo"),
+                "repo_status": (info.get("repo") or {}).get("status"),
+                "missing_reason": _missing_reason(info),
                 "checks_below_low": sum(
                     1
                     for value in (info.get("checks") or {}).values()

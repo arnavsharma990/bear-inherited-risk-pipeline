@@ -57,8 +57,8 @@
     },
     {
       "path": "tables/packages.csv",
-      "bytes": 9388,
-      "sha256": "1b7b458b99a72a08bf056bd7d19dd8a49f0aa7221765d25dd2e25941f8de1340"
+      "bytes": 14464,
+      "sha256": "521493825d6ae9231348e110b41d37829860b16b24e87bf1a217270e53799ea3"
     },
     {
       "path": "tables/roots.csv",

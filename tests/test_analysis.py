@@ -85,3 +85,12 @@ def test_analysis_threshold_grid(make_dataset) -> None:
     assert rows[3.0]["low_observations"] == 0
     assert result["summary"]["checks_excluded_small_denominator"] == 3
 
+
+def test_package_rows_explain_missing_scores(make_dataset) -> None:
+    result = analyze(make_dataset)
+    packages = {row["purl"]: row for row in result["packages"]}
+    unknown = packages["pkg:pypi/unknown@1.0.0"]
+    assert unknown["missing_reason"] == "no_source_repo"
+    assert unknown["repo_status"] == "unknown"
+    assert packages["pkg:npm/clean@1.0.0"]["missing_reason"] is None
+
