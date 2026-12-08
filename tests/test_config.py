@@ -37,6 +37,8 @@ def test_validate_config_flags_unsupported_graph_systems() -> None:
         {"roots": []},
         {"roots": [{"system": "NPM", "name": "x"}]},
         {"roots": [{"system": "NPM", "name": "x", "version": "1"}], "settings": {"low_score": 11}},
+        {"roots": [{"system": "NPM", "name": "x", "version": "1"}], "settings": {"low_score": 8, "good_score": 7}},
+        {"roots": [{"system": "NPM", "name": "x", "version": "1"}], "settings": []},
         {"roots": [{"system": "NPM", "name": "x", "version": "1"}], "settings": {"max_depth": 0}},
         {"roots": [{"system": "NPM", "name": "x", "version": "1"}], "settings": {"osv_batch_size": 0}},
     ],

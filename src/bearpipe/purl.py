@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 # deps.dev resolved graph coverage. This is a real data boundary, not a choice:
 # GetDependencies is documented for npm, Cargo, Maven and PyPI only.
@@ -99,9 +99,12 @@ def split_purl(value: str) -> tuple[str, str, str] | None:
     system = next((key for key, val in SYSTEM_TO_PURL.items() if val == kind), None)
     if system is None:
         return None
+    version = unquote(version)
     if system == "MAVEN":
         parts = rest.split("/", 1)
         if len(parts) != 2:
             return None
-        rest = f"{parts[0]}:{parts[1]}"
+        rest = f"{unquote(parts[0])}:{unquote(parts[1])}"
+    else:
+        rest = unquote(rest)
     return system, rest, version

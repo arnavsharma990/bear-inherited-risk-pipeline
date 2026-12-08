@@ -40,14 +40,6 @@ def _basic_stats(nodes: list[dict[str, Any]], root_index: int, low_score: float)
         "osv_known": len(osv_known),
         "unknown_osv": len(dependencies) - len(osv_known),
         "weak": len(weak),
-        "weak_known_signal": len(
-            {
-                id(node)
-                for node in dependencies
-                if node.get("score") is not None
-                or node.get("osv", {}).get("status") in {"ok", "partial"}
-            }
-        ),
     }
 
 

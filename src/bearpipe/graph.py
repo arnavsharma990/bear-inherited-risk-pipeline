@@ -42,7 +42,7 @@ def select_nodes(
 ) -> tuple[list[int], list[str]]:
     reasons: list[str] = []
     eligible = [index for index in order if max_depth is None or depth_map[index] <= max_depth]
-    if any(depth > max_depth for depth in depth_map.values()) if max_depth is not None else False:
+    if max_depth is not None and any(depth > max_depth for depth in depth_map.values()):
         reasons.append("max_depth")
     if max_nodes is not None and len(eligible) > max_nodes:
         eligible = eligible[:max_nodes]

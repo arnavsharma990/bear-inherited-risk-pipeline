@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -587,7 +588,7 @@ def write_outputs(dataset: dict[str, Any], analysis: dict[str, Any], out_dir: Pa
             {
                 "path": str(path.relative_to(out_dir)),
                 "bytes": path.stat().st_size,
-                "sha256": __import__("hashlib").sha256(path.read_bytes()).hexdigest(),
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             }
             for path in files
         ]

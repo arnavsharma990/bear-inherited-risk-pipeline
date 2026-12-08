@@ -37,6 +37,7 @@ def test_split_purl_round_trip() -> None:
         "6.2.0",
     )
     assert split_purl("pkg:pypi/flask@3.1.3") == ("PYPI", "flask", "3.1.3")
+    assert split_purl("pkg:npm/%40types/node@20.0.0") == ("NPM", "@types/node", "20.0.0")
     assert split_purl("not-a-purl") is None
 
 

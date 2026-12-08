@@ -205,7 +205,7 @@ not use GUAC to claim reachability or exploitability.
 
 ## Tests and CI
 
-- 39 unit tests use synthetic fixtures and never touch the network.
+- 41 unit tests use synthetic fixtures and never touch the network.
 - `scripts/verify_reproducible.sh` proves the committed pilot outputs are stable.
 - CI runs the tests on Python 3.11 and 3.12 and runs the reproducibility check
   offline.

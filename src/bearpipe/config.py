@@ -55,7 +55,12 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
         )
 
     settings = dict(DEFAULT_SETTINGS)
-    settings.update(config.get("settings") or {})
+    raw_settings = config.get("settings")
+    if raw_settings is None:
+        raw_settings = {}
+    if not isinstance(raw_settings, dict):
+        raise ConfigError("settings must be an object")
+    settings.update(raw_settings)
     settings["low_score"] = float(settings["low_score"])
     settings["good_score"] = float(settings["good_score"])
     settings["max_depth"] = int(settings["max_depth"]) if settings.get("max_depth") is not None else None
@@ -69,6 +74,8 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
         raise ConfigError("settings.low_score must be between 0 and 10")
     if not 0 <= settings["good_score"] <= 10:
         raise ConfigError("settings.good_score must be between 0 and 10")
+    if settings["low_score"] > settings["good_score"]:
+        raise ConfigError("settings.low_score must be <= settings.good_score")
     if settings["max_depth"] is not None and settings["max_depth"] < 1:
         raise ConfigError("settings.max_depth must be >= 1 or null")
     if settings["max_nodes_per_root"] is not None and settings["max_nodes_per_root"] < 1:
