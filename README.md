@@ -10,6 +10,10 @@ This is a prototype for the OpenSSF **BEAR** project. It is intentionally small
 enough to audit and structured so the sample, thresholds, and outputs can be
 replaced by the BEAR working group without rewriting the pipeline.
 
+Start with the generated report ([Markdown](data/pilot/report.md) or
+[HTML](data/pilot/report.html)), then read [`docs/methods.md`](docs/methods.md)
+for the method and its limits.
+
 ## The three questions
 
 | BEAR question | What this pilot does |
