@@ -1,0 +1,30 @@
+{
+  "run_id": "bearpipe-20261208T180727",
+  "tool": "bearpipe 0.1.0",
+  "python": "3.12.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "started_at": "2026-12-08T18:07:27.649409Z",
+  "finished_at": "2026-12-08T18:07:32.002804Z",
+  "elapsed_seconds": 4.407,
+  "config_hash": "191989198a09acedc33967cf9c916c10f408221edbd8895e71eec0346deb3777",
+  "config_source": "config/flask-sbom.json",
+  "http": {
+    "requests": 20,
+    "cache_hits": 0,
+    "errors": 0,
+    "retries": 0
+  },
+  "endpoints": {
+    "depsdev": "https://api.deps.dev/v3",
+    "scorecard": "https://api.securityscorecards.dev",
+    "osv": "https://api.osv.dev/v1"
+  },
+  "analysis": {
+    "tool": "bearpipe",
+    "thresholds": {
+      "low_score": 5.0,
+      "good_score": 7.0
+    },
+    "dataset_sha256": "e830c6a947d88e26667732c0d0f1c09f43a434e2495493c2725855277fc56b0b"
+  }
+}

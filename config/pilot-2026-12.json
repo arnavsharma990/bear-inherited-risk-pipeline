@@ -1,0 +1,22 @@
+{
+  "name": "pilot-2026-12",
+  "description": "Eight roots across four ecosystems with resolved deps.dev graphs.",
+  "roots": [
+    { "system": "NPM", "name": "express", "version": "5.3.0" },
+    { "system": "NPM", "name": "body-parser", "version": "2.2.0" },
+    { "system": "PYPI", "name": "requests", "version": "2.34.2" },
+    { "system": "PYPI", "name": "httpx", "version": "0.28.1" },
+    { "system": "MAVEN", "name": "org.springframework:spring-core", "version": "6.2.0" },
+    { "system": "MAVEN", "name": "org.springframework:spring-web", "version": "6.2.0" },
+    { "system": "CARGO", "name": "serde", "version": "1.0.203" },
+    { "system": "CARGO", "name": "serde_json", "version": "1.0.133" }
+  ],
+  "settings": {
+    "low_score": 5.0,
+    "good_score": 7.0,
+    "max_depth": 6,
+    "max_nodes_per_root": 250,
+    "osv_batch_size": 100,
+    "workers": 8
+  }
+}

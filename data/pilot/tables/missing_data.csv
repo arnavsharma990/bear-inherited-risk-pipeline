@@ -1,0 +1,4 @@
+ecosystem,reason,observations
+Cargo,scorecard_unavailable,3
+Maven,no_source_repo,2
+npm,scorecard_unavailable,28

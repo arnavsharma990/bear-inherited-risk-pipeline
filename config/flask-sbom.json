@@ -1,0 +1,15 @@
+{
+  "name": "flask-sbom",
+  "description": "Single-root run used to compare a resolved graph with a Syft CycloneDX SBOM.",
+  "roots": [
+    { "system": "PYPI", "name": "flask", "version": "3.1.3" }
+  ],
+  "settings": {
+    "low_score": 5.0,
+    "good_score": 7.0,
+    "max_depth": 6,
+    "max_nodes_per_root": 250,
+    "osv_batch_size": 100,
+    "workers": 8
+  }
+}

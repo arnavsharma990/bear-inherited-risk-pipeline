@@ -1,0 +1,73 @@
+scope,check,label,repos_with_result,applicable,unknown,low,low_rate,ci_low,ci_high,unknown_rate
+Cargo,Branch-Protection,branch protection,30,24,6,24,1.0,0.8620194241710247,1.0,0.2
+Cargo,CII-Best-Practices,CII best practices,30,30,0,30,1.0,0.8864829086095221,1.0,0.0
+Cargo,SAST,SAST,30,30,0,28,0.9333333333333333,0.7867618227892791,0.9815233646723066,0.0
+Cargo,Code-Review,code review,30,30,0,25,0.8333333333333334,0.6643529481431982,0.9266356575964831,0.0
+Cargo,Pinned-Dependencies,pinned dependencies,30,30,0,24,0.8,0.6269395261897256,0.9049502189759876,0.0
+Cargo,Security-Policy,security policy,30,30,0,22,0.7333333333333333,0.5555169795568831,0.8581750444608938,0.0
+Cargo,Fuzzing,fuzzing,30,30,0,21,0.7,0.5212387898833981,0.8333543735604105,0.0
+Cargo,Maintained,maintained,30,30,0,17,0.5666666666666667,0.3919700954540873,0.7262276256938489,0.0
+Cargo,Token-Permissions,token permissions,30,30,0,7,0.23333333333333334,0.11792239210501232,0.40928672330324267,0.0
+Cargo,Binary-Artifacts,binary artifacts,30,30,0,1,0.03333333333333333,0.0059084379948573795,0.16670751396958874,0.0
+Cargo,CI-Tests,CI tests,30,0,30,0,,,,1.0
+Cargo,Contributors,contributors,30,0,30,0,,,,1.0
+Cargo,Dangerous-Workflow,dangerous workflow,30,30,0,0,0.0,0.0,0.113517091390478,0.0
+Cargo,Dependency-Update-Tool,dependency update tool,30,0,30,0,,,,1.0
+Cargo,License,license,30,30,0,0,0.0,0.0,0.113517091390478,0.0
+Cargo,Packaging,packaging,30,2,28,0,0.0,0.0,0.6576280471103807,0.9333333333333333
+Cargo,Signed-Releases,signed releases,30,0,30,0,,,,1.0
+Cargo,Vulnerabilities,vulnerabilities,30,0,30,0,,,,1.0
+Maven,Branch-Protection,branch protection,1,1,0,1,1.0,0.20654329147389294,1.0,0.0
+Maven,CII-Best-Practices,CII best practices,1,1,0,1,1.0,0.20654329147389294,1.0,0.0
+Maven,Code-Review,code review,1,1,0,1,1.0,0.20654329147389294,1.0,0.0
+Maven,SAST,SAST,1,1,0,1,1.0,0.20654329147389294,1.0,0.0
+Maven,Token-Permissions,token permissions,1,1,0,1,1.0,0.20654329147389294,1.0,0.0
+Maven,Binary-Artifacts,binary artifacts,1,1,0,0,0.0,0.0,0.7934567085261071,0.0
+Maven,CI-Tests,CI tests,1,0,1,0,,,,1.0
+Maven,Contributors,contributors,1,0,1,0,,,,1.0
+Maven,Dangerous-Workflow,dangerous workflow,1,1,0,0,0.0,0.0,0.7934567085261071,0.0
+Maven,Dependency-Update-Tool,dependency update tool,1,0,1,0,,,,1.0
+Maven,Fuzzing,fuzzing,1,1,0,0,0.0,0.0,0.7934567085261071,0.0
+Maven,License,license,1,1,0,0,0.0,0.0,0.7934567085261071,0.0
+Maven,Maintained,maintained,1,1,0,0,0.0,0.0,0.7934567085261071,0.0
+Maven,Packaging,packaging,1,0,1,0,,,,1.0
+Maven,Pinned-Dependencies,pinned dependencies,1,1,0,0,0.0,0.0,0.7934567085261071,0.0
+Maven,Security-Policy,security policy,1,1,0,0,0.0,0.0,0.7934567085261071,0.0
+Maven,Signed-Releases,signed releases,1,0,1,0,,,,1.0
+Maven,Vulnerabilities,vulnerabilities,1,0,1,0,,,,1.0
+PyPI,CII-Best-Practices,CII best practices,10,10,0,8,0.8,0.49015684672072335,0.9433190520193067,0.0
+PyPI,SAST,SAST,10,10,0,7,0.7,0.39677321997956516,0.892210712513788,0.0
+PyPI,Signed-Releases,signed releases,10,4,6,2,0.5,0.15003570882017148,0.8499642911798285,0.6
+PyPI,Pinned-Dependencies,pinned dependencies,10,10,0,4,0.4,0.16817758120350967,0.6873304525498135,0.0
+PyPI,Security-Policy,security policy,10,10,0,4,0.4,0.16817758120350967,0.6873304525498135,0.0
+PyPI,Token-Permissions,token permissions,10,10,0,4,0.4,0.16817758120350967,0.6873304525498135,0.0
+PyPI,Maintained,maintained,10,10,0,3,0.3,0.10778928748621183,0.6032267800204347,0.0
+PyPI,Branch-Protection,branch protection,10,4,6,1,0.25,0.045586062644636216,0.6993639475573634,0.6
+PyPI,Code-Review,code review,10,10,0,2,0.2,0.05668094798069326,0.5098431532792767,0.0
+PyPI,Fuzzing,fuzzing,10,10,0,2,0.2,0.05668094798069326,0.5098431532792767,0.0
+PyPI,Binary-Artifacts,binary artifacts,10,10,0,0,0.0,0.0,0.2775401687666165,0.0
+PyPI,CI-Tests,CI tests,10,3,7,0,0.0,0.0,0.5615060804490177,0.7
+PyPI,Contributors,contributors,10,3,7,0,0.0,0.0,0.5615060804490177,0.7
+PyPI,Dangerous-Workflow,dangerous workflow,10,10,0,0,0.0,0.0,0.2775401687666165,0.0
+PyPI,Dependency-Update-Tool,dependency update tool,10,3,7,0,0.0,0.0,0.5615060804490177,0.7
+PyPI,License,license,10,10,0,0,0.0,0.0,0.2775401687666165,0.0
+PyPI,Packaging,packaging,10,7,3,0,0.0,0.0,0.35433884297520657,0.3
+PyPI,Vulnerabilities,vulnerabilities,10,3,7,0,0.0,0.0,0.5615060804490177,0.7
+npm,Fuzzing,fuzzing,55,55,0,55,1.0,0.9347128562105721,0.9999999999999999,0.0
+npm,CII-Best-Practices,CII best practices,55,55,0,54,0.9818181818181818,0.9039399953951678,0.9967833024077472,0.0
+npm,Branch-Protection,branch protection,55,44,11,41,0.9318181818181818,0.8177467866338279,0.9765410298271597,0.2
+npm,Maintained,maintained,55,55,0,42,0.7636363636363637,0.6365138127856039,0.8563347841254251,0.0
+npm,Pinned-Dependencies,pinned dependencies,55,46,9,30,0.6521739130434783,0.5076979217727255,0.7731919373008194,0.16363636363636364
+npm,Code-Review,code review,55,55,0,34,0.6181818181818182,0.4860897928239239,0.7348423368258477,0.0
+npm,SAST,SAST,55,54,1,25,0.46296296296296297,0.33689688992410527,0.5939487298374504,0.01818181818181818
+npm,CI-Tests,CI tests,55,21,34,9,0.42857142857142855,0.24469699486521046,0.6345378370296754,0.6181818181818182
+npm,Token-Permissions,token permissions,55,46,9,17,0.3695652173913043,0.24523559514309495,0.5140016685081521,0.16363636363636364
+npm,Security-Policy,security policy,55,55,0,11,0.2,0.1155209712045974,0.3236513150690593,0.0
+npm,Vulnerabilities,vulnerabilities,55,21,34,4,0.19047619047619047,0.07667440615177301,0.40000986539273287,0.6181818181818182
+npm,Binary-Artifacts,binary artifacts,55,55,0,0,0.0,0.0,0.06528714378942788,0.0
+npm,Contributors,contributors,55,21,34,0,0.0,0.0,0.15464382326420195,0.6181818181818182
+npm,Dangerous-Workflow,dangerous workflow,55,46,9,0,0.0,0.0,0.07707617732978073,0.16363636363636364
+npm,Dependency-Update-Tool,dependency update tool,55,21,34,0,0.0,0.0,0.15464382326420195,0.6181818181818182
+npm,License,license,55,55,0,0,0.0,0.0,0.06528714378942788,0.0
+npm,Packaging,packaging,55,3,52,0,0.0,0.0,0.5615060804490177,0.9454545454545454
+npm,Signed-Releases,signed releases,55,0,55,0,,,,1.0

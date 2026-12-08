@@ -1,0 +1,99 @@
+{
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 30622,
+      "sha256": "f1b3e4008c190cc08c51ecc8721eb0b1cb5ec61757fe0ffb583fe0df6843da08"
+    },
+    {
+      "path": "guac/flask.cdx.json",
+      "bytes": 2475,
+      "sha256": "a21b5d6cde2e5875f181a1afc1eb6a7c82d32cc2448f02ef636fa57226a06fb3"
+    },
+    {
+      "path": "guac/verification.json",
+      "bytes": 195,
+      "sha256": "2ce60c23a3a4c39643284d7166daee1dffd9252d02750a84d2bf1520c5836062"
+    },
+    {
+      "path": "observations.jsonl",
+      "bytes": 1003,
+      "sha256": "1edb2c3852c3b35d17328916c9b3246b6b9508446f564de32445e87fa8503879"
+    },
+    {
+      "path": "report.html",
+      "bytes": 7863,
+      "sha256": "423c9096e4be9c6f514dfac70fd7dd3b75fb3d9308614307eac47dacdda0827c"
+    },
+    {
+      "path": "report.md",
+      "bytes": 5703,
+      "sha256": "ec44f23e11a979e75e682b79ea45b94edc03d2f532e7780625736d45b46bd299"
+    },
+    {
+      "path": "run_metadata.json",
+      "bytes": 848,
+      "sha256": "683091fec8181ae36d8cae2e8f32e654e69a3b6b523d99f97ef70274a7924f0f"
+    },
+    {
+      "path": "sbom/comparison.json",
+      "bytes": 339,
+      "sha256": "b15a9d621e374b3e98ad7ba1f4934e9dc915791b912b9bb6a701fca46fb3fd16"
+    },
+    {
+      "path": "sbom/flask-venv.cdx.json",
+      "bytes": 40291,
+      "sha256": "9767d4adc196858da649c9079bc1e9c5eb19c2556a4182ff7aed25621b1a41c6"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1022,
+      "sha256": "d3e6bda44a1cbba6cbc25a90292638182bbe93a199022622f151217011cc346a"
+    },
+    {
+      "path": "tables/check_prevalence.csv",
+      "bytes": 1261,
+      "sha256": "39b1e07c0b60fc25a5bc7ea3302fdae6f502389e6cd34715d8ba73d3c151adc8"
+    },
+    {
+      "path": "tables/check_prevalence_by_ecosystem.csv",
+      "bytes": 1337,
+      "sha256": "56a05074381863ecd8a02728e593934fd412fb17cab8e872dfe84fd97d3443a6"
+    },
+    {
+      "path": "tables/depth_distribution.csv",
+      "bytes": 57,
+      "sha256": "ba9a87b8941ce2eeeabab938765a88cae74e31b94fea4616150eb3cfd7919a27"
+    },
+    {
+      "path": "tables/ecosystem_summary.csv",
+      "bytes": 183,
+      "sha256": "1816acf5f1d4c924262cbfcd71aaf212ea04016d7b6eacc47b41bd44ab5b4657"
+    },
+    {
+      "path": "tables/missing_data.csv",
+      "bytes": 61,
+      "sha256": "273e5b9d7377979ce77ea752309c5f6781ccda5b0fb28936740324e6f16503f1"
+    },
+    {
+      "path": "tables/packages.csv",
+      "bytes": 519,
+      "sha256": "5b385c7a4a3822a11d3c11c6aba59efc0743b2ba73f1baeb5aba00ee81c844cd"
+    },
+    {
+      "path": "tables/roots.csv",
+      "bytes": 261,
+      "sha256": "cdcdab0c2c17119f8b91ae5b1df0609f84936b0bfe1f782d40b4aa9706f608e2"
+    },
+    {
+      "path": "tables/shared_packages.csv",
+      "bytes": 89,
+      "sha256": "ea5039efbb242cfa1ed6c9c23488e34576bc7c11850e5722ebb78f60f328415d"
+    },
+    {
+      "path": "tables/threshold_sensitivity.csv",
+      "bytes": 227,
+      "sha256": "0838fd062f6b77ecbf13c652758f25cfcb87fecee95019e1658c654bcefe40d3"
+    }
+  ]
+}

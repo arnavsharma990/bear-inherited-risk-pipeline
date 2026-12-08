@@ -1,0 +1,5 @@
+ecosystem,roots,dependencies,known_scores,unknown_scores,low_scores,vulnerable,weak,hidden_weak,roots_with_weak,roots_with_hidden_weak,roots_with_unknown
+Cargo,2,45,42,3,18,0,18,11,2,2,1
+Maven,2,6,4,2,0,1,1,0,1,0,1
+PyPI,2,10,10,0,2,0,2,1,1,1,0
+npm,2,111,83,28,38,0,38,30,2,2,2

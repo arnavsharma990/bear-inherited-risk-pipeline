@@ -1,0 +1,1019 @@
+{
+  "schema_version": "1.0",
+  "run": {
+    "run_id": "bearpipe-20261208T180727",
+    "tool": "bearpipe 0.1.0",
+    "python": "3.12.7",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "started_at": "2026-12-08T18:07:27.649409Z",
+    "finished_at": "2026-12-08T18:07:32.002804Z",
+    "elapsed_seconds": 4.407,
+    "config_hash": "191989198a09acedc33967cf9c916c10f408221edbd8895e71eec0346deb3777",
+    "config_source": "config/flask-sbom.json",
+    "http": {
+      "requests": 20,
+      "cache_hits": 0,
+      "errors": 0,
+      "retries": 0
+    },
+    "endpoints": {
+      "depsdev": "https://api.deps.dev/v3",
+      "scorecard": "https://api.securityscorecards.dev",
+      "osv": "https://api.osv.dev/v1"
+    }
+  },
+  "config": {
+    "name": "flask-sbom",
+    "description": "Single-root run used to compare a resolved graph with a Syft CycloneDX SBOM.",
+    "roots": [
+      {
+        "system": "PYPI",
+        "name": "flask",
+        "version": "3.1.3",
+        "supported_graph": true
+      }
+    ],
+    "settings": {
+      "low_score": 5.0,
+      "good_score": 7.0,
+      "max_depth": 6,
+      "max_nodes_per_root": 250,
+      "osv_batch_size": 100,
+      "workers": 8
+    }
+  },
+  "roots": [
+    {
+      "system": "PYPI",
+      "name": "flask",
+      "version": "3.1.3",
+      "root_purl": "pkg:pypi/flask@3.1.3",
+      "status": "ok",
+      "error": null,
+      "graph": {
+        "status": "ok",
+        "error": null,
+        "nodes": [
+          {
+            "index": 0,
+            "purl": "pkg:pypi/flask@3.1.3",
+            "system": "PYPI",
+            "name": "flask",
+            "version": "3.1.3",
+            "depth": 0,
+            "relation": "SELF",
+            "bundled": false,
+            "errors": [],
+            "repo": {
+              "status": "mapped",
+              "repo": "github.com/pallets/flask",
+              "candidates": [
+                "github.com/pallets/flask"
+              ]
+            },
+            "scorecard": {
+              "status": "ok",
+              "source": "scorecard_api",
+              "repo": "github.com/pallets/flask",
+              "date": "2026-11-30",
+              "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+              "version": "v5.7.0"
+            },
+            "score": 7.1,
+            "checks": {
+              "Code-Review": 0.0,
+              "Dangerous-Workflow": 10.0,
+              "Maintained": 10.0,
+              "Binary-Artifacts": 10.0,
+              "Token-Permissions": 10.0,
+              "Pinned-Dependencies": 8.0,
+              "CII-Best-Practices": 0.0,
+              "Fuzzing": 10.0,
+              "Packaging": 10.0,
+              "License": 10.0,
+              "Signed-Releases": 6.0,
+              "Security-Policy": 9.0,
+              "Branch-Protection": 3.0,
+              "SAST": 0.0
+            },
+            "osv": {
+              "status": "ok",
+              "source": "osv",
+              "ids": [],
+              "depsdev_ids": [],
+              "ids_union": [],
+              "vulns": [],
+              "error": null,
+              "discrepancy": false
+            }
+          },
+          {
+            "index": 1,
+            "purl": "pkg:pypi/blinker@1.9.0",
+            "system": "PYPI",
+            "name": "blinker",
+            "version": "1.9.0",
+            "depth": 1,
+            "relation": "DIRECT",
+            "bundled": false,
+            "errors": [],
+            "repo": {
+              "status": "mapped",
+              "repo": "github.com/pallets-eco/blinker",
+              "candidates": [
+                "github.com/pallets-eco/blinker"
+              ]
+            },
+            "scorecard": {
+              "status": "unavailable",
+              "source": null,
+              "repo": "github.com/pallets-eco/blinker",
+              "date": null,
+              "commit": null,
+              "version": null
+            },
+            "score": null,
+            "checks": {},
+            "osv": {
+              "status": "ok",
+              "source": "osv",
+              "ids": [],
+              "depsdev_ids": [],
+              "ids_union": [],
+              "vulns": [],
+              "error": null,
+              "discrepancy": false
+            }
+          },
+          {
+            "index": 2,
+            "purl": "pkg:pypi/click@8.5.1",
+            "system": "PYPI",
+            "name": "click",
+            "version": "8.5.1",
+            "depth": 1,
+            "relation": "DIRECT",
+            "bundled": false,
+            "errors": [],
+            "repo": {
+              "status": "mapped",
+              "repo": "github.com/pallets/click",
+              "candidates": [
+                "github.com/pallets/click"
+              ]
+            },
+            "scorecard": {
+              "status": "ok",
+              "source": "deps.dev",
+              "repo": "github.com/pallets/click",
+              "date": "2026-08-24T00:00:00Z",
+              "commit": "68e7ea7228ca144c52e4d1d282cc09da59f7771f",
+              "version": "v5.5.1-0.20260815060127-d1fab88f5463"
+            },
+            "score": 7.4,
+            "checks": {
+              "Code-Review": 10.0,
+              "Maintained": 10.0,
+              "CII-Best-Practices": 0.0,
+              "Dangerous-Workflow": 10.0,
+              "License": 10.0,
+              "Binary-Artifacts": 10.0,
+              "Token-Permissions": 10.0,
+              "Branch-Protection": 3.0,
+              "Fuzzing": 10.0,
+              "Security-Policy": 9.0,
+              "Signed-Releases": 0.0,
+              "Pinned-Dependencies": 8.0,
+              "Packaging": 10.0,
+              "SAST": 0.0
+            },
+            "osv": {
+              "status": "ok",
+              "source": "osv",
+              "ids": [],
+              "depsdev_ids": [],
+              "ids_union": [],
+              "vulns": [],
+              "error": null,
+              "discrepancy": false
+            }
+          },
+          {
+            "index": 3,
+            "purl": "pkg:pypi/itsdangerous@2.2.0",
+            "system": "PYPI",
+            "name": "itsdangerous",
+            "version": "2.2.0",
+            "depth": 1,
+            "relation": "DIRECT",
+            "bundled": false,
+            "errors": [],
+            "repo": {
+              "status": "mapped",
+              "repo": "github.com/pallets/itsdangerous",
+              "candidates": [
+                "github.com/pallets/itsdangerous"
+              ]
+            },
+            "scorecard": {
+              "status": "ok",
+              "source": "scorecard_api",
+              "repo": "github.com/pallets/itsdangerous",
+              "date": "2026-11-30",
+              "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+              "version": "v5.7.0"
+            },
+            "score": 5.4,
+            "checks": {
+              "Maintained": 0.0,
+              "Dangerous-Workflow": 10.0,
+              "Code-Review": 0.0,
+              "Binary-Artifacts": 10.0,
+              "Pinned-Dependencies": 8.0,
+              "Token-Permissions": 0.0,
+              "CII-Best-Practices": 0.0,
+              "Fuzzing": 10.0,
+              "License": 10.0,
+              "Signed-Releases": 10.0,
+              "Branch-Protection": 3.0,
+              "Security-Policy": 9.0,
+              "SAST": 0.0
+            },
+            "osv": {
+              "status": "ok",
+              "source": "osv",
+              "ids": [],
+              "depsdev_ids": [],
+              "ids_union": [],
+              "vulns": [],
+              "error": null,
+              "discrepancy": false
+            }
+          },
+          {
+            "index": 4,
+            "purl": "pkg:pypi/jinja2@3.1.6",
+            "system": "PYPI",
+            "name": "jinja2",
+            "version": "3.1.6",
+            "depth": 1,
+            "relation": "DIRECT",
+            "bundled": false,
+            "errors": [],
+            "repo": {
+              "status": "mapped",
+              "repo": "github.com/pallets/jinja",
+              "candidates": [
+                "github.com/pallets/jinja"
+              ]
+            },
+            "scorecard": {
+              "status": "ok",
+              "source": "deps.dev",
+              "repo": "github.com/pallets/jinja",
+              "date": "2026-08-24T00:00:00Z",
+              "commit": "5ef70112a1ff19c05324ff889dd30405b1002044",
+              "version": "v5.5.1-0.20260815060127-d1fab88f5463"
+            },
+            "score": 5.9,
+            "checks": {
+              "Dangerous-Workflow": 10.0,
+              "Maintained": 5.0,
+              "Code-Review": 0.0,
+              "Binary-Artifacts": 10.0,
+              "Token-Permissions": 0.0,
+              "Pinned-Dependencies": 8.0,
+              "CII-Best-Practices": 0.0,
+              "Fuzzing": 10.0,
+              "License": 10.0,
+              "Signed-Releases": 10.0,
+              "Branch-Protection": 3.0,
+              "Security-Policy": 9.0,
+              "SAST": 0.0
+            },
+            "osv": {
+              "status": "ok",
+              "source": "osv",
+              "ids": [],
+              "depsdev_ids": [],
+              "ids_union": [],
+              "vulns": [],
+              "error": null,
+              "discrepancy": false
+            }
+          },
+          {
+            "index": 5,
+            "purl": "pkg:pypi/markupsafe@3.0.4",
+            "system": "PYPI",
+            "name": "markupsafe",
+            "version": "3.0.4",
+            "depth": 1,
+            "relation": "DIRECT",
+            "bundled": false,
+            "errors": [],
+            "repo": {
+              "status": "mapped",
+              "repo": "github.com/pallets/markupsafe",
+              "candidates": [
+                "github.com/pallets/markupsafe"
+              ]
+            },
+            "scorecard": {
+              "status": "ok",
+              "source": "scorecard_api",
+              "repo": "github.com/pallets/markupsafe",
+              "date": "2026-11-30",
+              "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+              "version": "v5.7.0"
+            },
+            "score": 7.3,
+            "checks": {
+              "Code-Review": 2.0,
+              "Maintained": 10.0,
+              "Binary-Artifacts": 10.0,
+              "Dangerous-Workflow": 10.0,
+              "Token-Permissions": 10.0,
+              "Pinned-Dependencies": 9.0,
+              "CII-Best-Practices": 0.0,
+              "Fuzzing": 10.0,
+              "License": 10.0,
+              "Security-Policy": 9.0,
+              "Packaging": 10.0,
+              "Branch-Protection": 3.0,
+              "Signed-Releases": 6.0,
+              "SAST": 0.0
+            },
+            "osv": {
+              "status": "ok",
+              "source": "osv",
+              "ids": [],
+              "depsdev_ids": [],
+              "ids_union": [],
+              "vulns": [],
+              "error": null,
+              "discrepancy": false
+            }
+          },
+          {
+            "index": 6,
+            "purl": "pkg:pypi/werkzeug@3.1.9",
+            "system": "PYPI",
+            "name": "werkzeug",
+            "version": "3.1.9",
+            "depth": 1,
+            "relation": "DIRECT",
+            "bundled": false,
+            "errors": [],
+            "repo": {
+              "status": "mapped",
+              "repo": "github.com/pallets/werkzeug",
+              "candidates": [
+                "github.com/pallets/werkzeug"
+              ]
+            },
+            "scorecard": {
+              "status": "ok",
+              "source": "deps.dev",
+              "repo": "github.com/pallets/werkzeug",
+              "date": "2026-08-24T00:00:00Z",
+              "commit": "0005c79e09bae5f4cc2bd8ccd468d7dafe24a455",
+              "version": "v5.5.1-0.20260815060127-d1fab88f5463"
+            },
+            "score": 6.0,
+            "checks": {
+              "Code-Review": 0.0,
+              "Maintained": 10.0,
+              "Dangerous-Workflow": 10.0,
+              "License": 10.0,
+              "CII-Best-Practices": 0.0,
+              "Packaging": 10.0,
+              "Branch-Protection": 3.0,
+              "Token-Permissions": 10.0,
+              "Security-Policy": 9.0,
+              "Signed-Releases": 0.0,
+              "Fuzzing": 0.0,
+              "Binary-Artifacts": 10.0,
+              "Pinned-Dependencies": 8.0,
+              "SAST": 0.0
+            },
+            "osv": {
+              "status": "ok",
+              "source": "osv",
+              "ids": [],
+              "depsdev_ids": [],
+              "ids_union": [],
+              "vulns": [],
+              "error": null,
+              "discrepancy": false
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "requirement": ">=1.9.0"
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "requirement": ">=8.1.3"
+          },
+          {
+            "from": 0,
+            "to": 3,
+            "requirement": ">=2.2.0"
+          },
+          {
+            "from": 0,
+            "to": 4,
+            "requirement": ">=3.1.2"
+          },
+          {
+            "from": 0,
+            "to": 5,
+            "requirement": ">=2.1.1"
+          },
+          {
+            "from": 0,
+            "to": 6,
+            "requirement": ">=3.1.0"
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "requirement": ">=2.0"
+          },
+          {
+            "from": 6,
+            "to": 5,
+            "requirement": ">=2.1.1"
+          }
+        ],
+        "root_index": 0,
+        "raw_nodes": 7,
+        "raw_edges": 8,
+        "selected_nodes": 7,
+        "selected_edges": 8,
+        "max_observed_depth": 1,
+        "node_error_count": 0,
+        "truncated": false,
+        "truncation_reasons": []
+      },
+      "root_index": 0,
+      "root_repo": {
+        "status": "mapped",
+        "repo": "github.com/pallets/flask",
+        "candidates": [
+          "github.com/pallets/flask"
+        ]
+      },
+      "root_score": 7.1,
+      "root_checks": {
+        "Code-Review": 0.0,
+        "Dangerous-Workflow": 10.0,
+        "Maintained": 10.0,
+        "Binary-Artifacts": 10.0,
+        "Token-Permissions": 10.0,
+        "Pinned-Dependencies": 8.0,
+        "CII-Best-Practices": 0.0,
+        "Fuzzing": 10.0,
+        "Packaging": 10.0,
+        "License": 10.0,
+        "Signed-Releases": 6.0,
+        "Security-Policy": 9.0,
+        "Branch-Protection": 3.0,
+        "SAST": 0.0
+      },
+      "root_scorecard": {
+        "status": "ok",
+        "source": "scorecard_api",
+        "repo": "github.com/pallets/flask",
+        "date": "2026-11-30",
+        "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+        "version": "v5.7.0"
+      },
+      "stats": {
+        "dependencies": 6,
+        "direct": 6,
+        "transitive": 0,
+        "known_scores": 5,
+        "unknown_scores": 1,
+        "low_scores": 0,
+        "vulnerable": 0,
+        "osv_known": 6,
+        "unknown_osv": 0,
+        "weak": 0,
+        "weak_known_signal": 6
+      }
+    }
+  ],
+  "repos": {
+    "github.com/pallets-eco/blinker": {
+      "status": "unavailable",
+      "source": null,
+      "repo": "github.com/pallets-eco/blinker",
+      "score": null,
+      "date": null,
+      "commit": null,
+      "version": null,
+      "checks": {},
+      "error": "HTTP 404"
+    },
+    "github.com/pallets/click": {
+      "status": "ok",
+      "source": "deps.dev",
+      "score": 7.4,
+      "date": "2026-08-24T00:00:00Z",
+      "commit": "68e7ea7228ca144c52e4d1d282cc09da59f7771f",
+      "version": "v5.5.1-0.20260815060127-d1fab88f5463",
+      "checks": {
+        "Code-Review": {
+          "score": 10.0,
+          "reason": "all changesets reviewed"
+        },
+        "Maintained": {
+          "score": 10.0,
+          "reason": "30 commit(s) and 17 issue activity found in the last 90 days -- score normalized to 10"
+        },
+        "CII-Best-Practices": {
+          "score": 0.0,
+          "reason": "no effort to earn an OpenSSF best practices badge detected"
+        },
+        "Dangerous-Workflow": {
+          "score": 10.0,
+          "reason": "no dangerous workflow patterns detected"
+        },
+        "License": {
+          "score": 10.0,
+          "reason": "license file detected"
+        },
+        "Binary-Artifacts": {
+          "score": 10.0,
+          "reason": "no binaries found in the repo"
+        },
+        "Token-Permissions": {
+          "score": 10.0,
+          "reason": "GitHub workflow tokens follow principle of least privilege"
+        },
+        "Branch-Protection": {
+          "score": 3.0,
+          "reason": "branch protection is not maximal on development and all release branches"
+        },
+        "Fuzzing": {
+          "score": 10.0,
+          "reason": "project is fuzzed"
+        },
+        "Security-Policy": {
+          "score": 9.0,
+          "reason": "security policy file detected"
+        },
+        "Signed-Releases": {
+          "score": 0.0,
+          "reason": "Project has not signed or included provenance with any releases."
+        },
+        "Pinned-Dependencies": {
+          "score": 8.0,
+          "reason": "dependency not pinned by hash detected -- score normalized to 8"
+        },
+        "Packaging": {
+          "score": 10.0,
+          "reason": "packaging workflow detected"
+        },
+        "SAST": {
+          "score": 0.0,
+          "reason": "SAST tool is not run on all commits -- score normalized to 0"
+        }
+      },
+      "repo": "github.com/pallets/click",
+      "error": null
+    },
+    "github.com/pallets/flask": {
+      "status": "ok",
+      "source": "scorecard_api",
+      "repo": "github.com/pallets/flask",
+      "score": 7.1,
+      "date": "2026-11-30",
+      "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "version": "v5.7.0",
+      "checks": {
+        "Code-Review": {
+          "score": 0.0,
+          "reason": "Found 2/24 approved changesets -- score normalized to 0"
+        },
+        "Dangerous-Workflow": {
+          "score": 10.0,
+          "reason": "no dangerous workflow patterns detected"
+        },
+        "Maintained": {
+          "score": 10.0,
+          "reason": "10 commit(s) and 18 issue activity found in the last 90 days -- score normalized to 10"
+        },
+        "Binary-Artifacts": {
+          "score": 10.0,
+          "reason": "no binaries found in the repo"
+        },
+        "Token-Permissions": {
+          "score": 10.0,
+          "reason": "GitHub workflow tokens follow principle of least privilege"
+        },
+        "Pinned-Dependencies": {
+          "score": 8.0,
+          "reason": "dependency not pinned by hash detected -- score normalized to 8"
+        },
+        "CII-Best-Practices": {
+          "score": 0.0,
+          "reason": "no effort to earn an OpenSSF best practices badge detected"
+        },
+        "Fuzzing": {
+          "score": 10.0,
+          "reason": "project is fuzzed"
+        },
+        "Packaging": {
+          "score": 10.0,
+          "reason": "packaging workflow detected"
+        },
+        "License": {
+          "score": 10.0,
+          "reason": "license file detected"
+        },
+        "Signed-Releases": {
+          "score": 6.0,
+          "reason": "3 out of the last 5 releases have a total of 3 signed artifacts."
+        },
+        "Security-Policy": {
+          "score": 9.0,
+          "reason": "security policy file detected"
+        },
+        "Branch-Protection": {
+          "score": 3.0,
+          "reason": "branch protection is not maximal on development and all release branches"
+        },
+        "SAST": {
+          "score": 0.0,
+          "reason": "SAST tool is not run on all commits -- score normalized to 0"
+        }
+      },
+      "error": null
+    },
+    "github.com/pallets/itsdangerous": {
+      "status": "ok",
+      "source": "scorecard_api",
+      "repo": "github.com/pallets/itsdangerous",
+      "score": 5.4,
+      "date": "2026-11-30",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "version": "v5.7.0",
+      "checks": {
+        "Maintained": {
+          "score": 0.0,
+          "reason": "0 commit(s) and 1 issue activity found in the last 90 days -- score normalized to 0"
+        },
+        "Dangerous-Workflow": {
+          "score": 10.0,
+          "reason": "no dangerous workflow patterns detected"
+        },
+        "Code-Review": {
+          "score": 0.0,
+          "reason": "Found 1/23 approved changesets -- score normalized to 0"
+        },
+        "Binary-Artifacts": {
+          "score": 10.0,
+          "reason": "no binaries found in the repo"
+        },
+        "Pinned-Dependencies": {
+          "score": 8.0,
+          "reason": "dependency not pinned by hash detected -- score normalized to 8"
+        },
+        "Token-Permissions": {
+          "score": 0.0,
+          "reason": "detected GitHub workflow tokens with excessive permissions"
+        },
+        "CII-Best-Practices": {
+          "score": 0.0,
+          "reason": "no effort to earn an OpenSSF best practices badge detected"
+        },
+        "Fuzzing": {
+          "score": 10.0,
+          "reason": "project is fuzzed"
+        },
+        "Packaging": {
+          "score": null,
+          "reason": "packaging workflow not detected"
+        },
+        "License": {
+          "score": 10.0,
+          "reason": "license file detected"
+        },
+        "Signed-Releases": {
+          "score": 10.0,
+          "reason": "1 out of the last 1 releases have a total of 1 signed artifacts."
+        },
+        "Branch-Protection": {
+          "score": 3.0,
+          "reason": "branch protection is not maximal on development and all release branches"
+        },
+        "Security-Policy": {
+          "score": 9.0,
+          "reason": "security policy file detected"
+        },
+        "SAST": {
+          "score": 0.0,
+          "reason": "SAST tool is not run on all commits -- score normalized to 0"
+        }
+      },
+      "error": null
+    },
+    "github.com/pallets/jinja": {
+      "status": "ok",
+      "source": "deps.dev",
+      "score": 5.9,
+      "date": "2026-08-24T00:00:00Z",
+      "commit": "5ef70112a1ff19c05324ff889dd30405b1002044",
+      "version": "v5.5.1-0.20260815060127-d1fab88f5463",
+      "checks": {
+        "Dangerous-Workflow": {
+          "score": 10.0,
+          "reason": "no dangerous workflow patterns detected"
+        },
+        "Maintained": {
+          "score": 5.0,
+          "reason": "0 commit(s) and 7 issue activity found in the last 90 days -- score normalized to 5"
+        },
+        "Code-Review": {
+          "score": 0.0,
+          "reason": "Found 1/18 approved changesets -- score normalized to 0"
+        },
+        "Binary-Artifacts": {
+          "score": 10.0,
+          "reason": "no binaries found in the repo"
+        },
+        "Token-Permissions": {
+          "score": 0.0,
+          "reason": "detected GitHub workflow tokens with excessive permissions"
+        },
+        "Pinned-Dependencies": {
+          "score": 8.0,
+          "reason": "dependency not pinned by hash detected -- score normalized to 8"
+        },
+        "CII-Best-Practices": {
+          "score": 0.0,
+          "reason": "no effort to earn an OpenSSF best practices badge detected"
+        },
+        "Fuzzing": {
+          "score": 10.0,
+          "reason": "project is fuzzed"
+        },
+        "License": {
+          "score": 10.0,
+          "reason": "license file detected"
+        },
+        "Packaging": {
+          "score": null,
+          "reason": "packaging workflow not detected"
+        },
+        "Signed-Releases": {
+          "score": 10.0,
+          "reason": "4 out of the last 4 releases have a total of 4 signed artifacts."
+        },
+        "Branch-Protection": {
+          "score": 3.0,
+          "reason": "branch protection is not maximal on development and all release branches"
+        },
+        "Security-Policy": {
+          "score": 9.0,
+          "reason": "security policy file detected"
+        },
+        "SAST": {
+          "score": 0.0,
+          "reason": "SAST tool is not run on all commits -- score normalized to 0"
+        }
+      },
+      "repo": "github.com/pallets/jinja",
+      "error": null
+    },
+    "github.com/pallets/markupsafe": {
+      "status": "ok",
+      "source": "scorecard_api",
+      "repo": "github.com/pallets/markupsafe",
+      "score": 7.3,
+      "date": "2026-11-30",
+      "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+      "version": "v5.7.0",
+      "checks": {
+        "Code-Review": {
+          "score": 2.0,
+          "reason": "Found 5/19 approved changesets -- score normalized to 2"
+        },
+        "Maintained": {
+          "score": 10.0,
+          "reason": "25 commit(s) and 5 issue activity found in the last 90 days -- score normalized to 10"
+        },
+        "Binary-Artifacts": {
+          "score": 10.0,
+          "reason": "no binaries found in the repo"
+        },
+        "Dangerous-Workflow": {
+          "score": 10.0,
+          "reason": "no dangerous workflow patterns detected"
+        },
+        "Token-Permissions": {
+          "score": 10.0,
+          "reason": "GitHub workflow tokens follow principle of least privilege"
+        },
+        "Pinned-Dependencies": {
+          "score": 9.0,
+          "reason": "dependency not pinned by hash detected -- score normalized to 9"
+        },
+        "CII-Best-Practices": {
+          "score": 0.0,
+          "reason": "no effort to earn an OpenSSF best practices badge detected"
+        },
+        "Fuzzing": {
+          "score": 10.0,
+          "reason": "project is fuzzed"
+        },
+        "License": {
+          "score": 10.0,
+          "reason": "license file detected"
+        },
+        "Security-Policy": {
+          "score": 9.0,
+          "reason": "security policy file detected"
+        },
+        "Packaging": {
+          "score": 10.0,
+          "reason": "packaging workflow detected"
+        },
+        "Branch-Protection": {
+          "score": 3.0,
+          "reason": "branch protection is not maximal on development and all release branches"
+        },
+        "Signed-Releases": {
+          "score": 6.0,
+          "reason": "3 out of the last 5 releases have a total of 3 signed artifacts."
+        },
+        "SAST": {
+          "score": 0.0,
+          "reason": "SAST tool is not run on all commits -- score normalized to 0"
+        }
+      },
+      "error": null
+    },
+    "github.com/pallets/werkzeug": {
+      "status": "ok",
+      "source": "deps.dev",
+      "score": 6.0,
+      "date": "2026-08-24T00:00:00Z",
+      "commit": "0005c79e09bae5f4cc2bd8ccd468d7dafe24a455",
+      "version": "v5.5.1-0.20260815060127-d1fab88f5463",
+      "checks": {
+        "Code-Review": {
+          "score": 0.0,
+          "reason": "Found 0/16 approved changesets -- score normalized to 0"
+        },
+        "Maintained": {
+          "score": 10.0,
+          "reason": "30 commit(s) and 14 issue activity found in the last 90 days -- score normalized to 10"
+        },
+        "Dangerous-Workflow": {
+          "score": 10.0,
+          "reason": "no dangerous workflow patterns detected"
+        },
+        "License": {
+          "score": 10.0,
+          "reason": "license file detected"
+        },
+        "CII-Best-Practices": {
+          "score": 0.0,
+          "reason": "no effort to earn an OpenSSF best practices badge detected"
+        },
+        "Packaging": {
+          "score": 10.0,
+          "reason": "packaging workflow detected"
+        },
+        "Branch-Protection": {
+          "score": 3.0,
+          "reason": "branch protection is not maximal on development and all release branches"
+        },
+        "Token-Permissions": {
+          "score": 10.0,
+          "reason": "GitHub workflow tokens follow principle of least privilege"
+        },
+        "Security-Policy": {
+          "score": 9.0,
+          "reason": "security policy file detected"
+        },
+        "Signed-Releases": {
+          "score": 0.0,
+          "reason": "Project has not signed or included provenance with any releases."
+        },
+        "Fuzzing": {
+          "score": 0.0,
+          "reason": "project is not fuzzed"
+        },
+        "Binary-Artifacts": {
+          "score": 10.0,
+          "reason": "no binaries found in the repo"
+        },
+        "Pinned-Dependencies": {
+          "score": 8.0,
+          "reason": "dependency not pinned by hash detected -- score normalized to 8"
+        },
+        "SAST": {
+          "score": 0.0,
+          "reason": "SAST tool is not run on all commits -- score normalized to 0"
+        }
+      },
+      "repo": "github.com/pallets/werkzeug",
+      "error": null
+    }
+  },
+  "version_meta": [
+    {
+      "system": "PYPI",
+      "name": "blinker",
+      "version": "1.9.0",
+      "status": "ok",
+      "related_repos": [
+        "github.com/pallets-eco/blinker"
+      ],
+      "advisory_ids": [],
+      "published_at": "2024-11-08T17:25:46Z",
+      "is_deprecated": false
+    },
+    {
+      "system": "PYPI",
+      "name": "click",
+      "version": "8.5.1",
+      "status": "ok",
+      "related_repos": [
+        "github.com/pallets/click"
+      ],
+      "advisory_ids": [],
+      "published_at": "2026-11-06T17:36:59Z",
+      "is_deprecated": false
+    },
+    {
+      "system": "PYPI",
+      "name": "flask",
+      "version": "3.1.3",
+      "status": "ok",
+      "related_repos": [
+        "github.com/pallets/flask"
+      ],
+      "advisory_ids": [],
+      "published_at": "2026-02-19T05:00:56Z",
+      "is_deprecated": false
+    },
+    {
+      "system": "PYPI",
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "status": "ok",
+      "related_repos": [
+        "github.com/pallets/itsdangerous"
+      ],
+      "advisory_ids": [],
+      "published_at": "2024-04-16T21:28:14Z",
+      "is_deprecated": false
+    },
+    {
+      "system": "PYPI",
+      "name": "jinja2",
+      "version": "3.1.6",
+      "status": "ok",
+      "related_repos": [
+        "github.com/pallets/jinja"
+      ],
+      "advisory_ids": [],
+      "published_at": "2025-03-05T20:05:00Z",
+      "is_deprecated": false
+    },
+    {
+      "system": "PYPI",
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "status": "ok",
+      "related_repos": [
+        "github.com/pallets/markupsafe"
+      ],
+      "advisory_ids": [],
+      "published_at": "2026-10-02T23:05:41Z",
+      "is_deprecated": false
+    },
+    {
+      "system": "PYPI",
+      "name": "werkzeug",
+      "version": "3.1.9",
+      "status": "ok",
+      "related_repos": [
+        "github.com/pallets/werkzeug"
+      ],
+      "advisory_ids": [],
+      "published_at": "2026-09-27T18:33:39Z",
+      "is_deprecated": false
+    }
+  ]
+}

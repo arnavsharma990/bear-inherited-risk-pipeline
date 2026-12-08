@@ -1,0 +1,15 @@
+scope,check,label,repos_with_result,applicable,unknown,low,low_rate,ci_low,ci_high,unknown_rate
+PyPI,Branch-Protection,branch protection,6,6,0,6,1.0,0.6096569663469354,0.9999999999999999,0.0
+PyPI,CII-Best-Practices,CII best practices,6,6,0,6,1.0,0.6096569663469354,0.9999999999999999,0.0
+PyPI,SAST,SAST,6,6,0,6,1.0,0.6096569663469354,0.9999999999999999,0.0
+PyPI,Code-Review,code review,6,6,0,5,0.8333333333333334,0.43649056343635395,0.9699474141282697,0.0
+PyPI,Signed-Releases,signed releases,6,6,0,2,0.3333333333333333,0.09676933255921683,0.7000116786584712,0.0
+PyPI,Token-Permissions,token permissions,6,6,0,2,0.3333333333333333,0.09676933255921683,0.7000116786584712,0.0
+PyPI,Fuzzing,fuzzing,6,6,0,1,0.16666666666666666,0.03005258587173032,0.563509436563646,0.0
+PyPI,Maintained,maintained,6,6,0,1,0.16666666666666666,0.03005258587173032,0.563509436563646,0.0
+PyPI,Binary-Artifacts,binary artifacts,6,6,0,0,0.0,0.0,0.3903430336530645,0.0
+PyPI,Dangerous-Workflow,dangerous workflow,6,6,0,0,0.0,0.0,0.3903430336530645,0.0
+PyPI,License,license,6,6,0,0,0.0,0.0,0.3903430336530645,0.0
+PyPI,Packaging,packaging,6,4,2,0,0.0,0.0,0.48990002040399916,0.3333333333333333
+PyPI,Pinned-Dependencies,pinned dependencies,6,6,0,0,0.0,0.0,0.3903430336530645,0.0
+PyPI,Security-Policy,security policy,6,6,0,0,0.0,0.0,0.3903430336530645,0.0

@@ -1,0 +1,16 @@
+ecosystem,depth,observations,weak,unknown
+Cargo,1,14,7,2
+Cargo,2,15,7,1
+Cargo,3,11,2,0
+Cargo,4,4,1,0
+Cargo,5,1,1,0
+Maven,1,4,1,1
+Maven,2,2,0,1
+PyPI,1,8,1,0
+PyPI,2,2,1,0
+npm,1,37,8,0
+npm,2,33,16,4
+npm,3,13,2,8
+npm,4,4,2,2
+npm,5,22,10,12
+npm,6,2,0,2

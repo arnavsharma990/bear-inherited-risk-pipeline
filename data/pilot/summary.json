@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-08T18:11:36.632428Z",
+  "roots": 8,
+  "ecosystems": [
+    "Cargo",
+    "Maven",
+    "PyPI",
+    "npm"
+  ],
+  "dependencies": 172,
+  "known_scores": 139,
+  "unknown_scores": 33,
+  "unknown_rate": 0.19186046511627908,
+  "low_scores": 58,
+  "vulnerable": 1,
+  "weak": 59,
+  "weak_rate": 0.3430232558139535,
+  "hidden_weak": 42,
+  "hidden_weak_rate": 0.2441860465116279,
+  "direct_weak": 17,
+  "direct_rate": 0.2698412698412698,
+  "roots_with_weak": 6,
+  "roots_with_hidden_weak": 5,
+  "good_roots": 3,
+  "good_roots_with_weak": 2,
+  "good_roots_with_hidden_weak": 2,
+  "repos_with_scorecard": 113,
+  "repos_with_result": 96,
+  "scorecard_sources": {
+    "deps.dev": 8,
+    "scorecard_api": 88
+  },
+  "scorecard_date_min": "2025-12-01T21:27:53Z",
+  "scorecard_date_max": "2026-12-08T07:25:10Z",
+  "shared_packages": 49,
+  "shared_weak_packages": 17,
+  "checks_below_low": [
+    {
+      "scope": "all",
+      "check": "CII-Best-Practices",
+      "label": "CII best practices",
+      "repos_with_result": 96,
+      "applicable": 96,
+      "unknown": 0,
+      "low": 93,
+      "low_rate": 0.96875,
+      "ci_low": 0.9121117385108631,
+      "ci_high": 0.989316123222122,
+      "unknown_rate": 0.0
+    },
+    {
+      "scope": "all",
+      "check": "Branch-Protection",
+      "label": "branch protection",
+      "repos_with_result": 96,
+      "applicable": 73,
+      "unknown": 23,
+      "low": 67,
+      "low_rate": 0.9178082191780822,
+      "ci_low": 0.8320540661871378,
+      "ci_high": 0.9617867700265796,
+      "unknown_rate": 0.23958333333333334
+    },
+    {
+      "scope": "all",
+      "check": "Fuzzing",
+      "label": "fuzzing",
+      "repos_with_result": 96,
+      "applicable": 96,
+      "unknown": 0,
+      "low": 78,
+      "low_rate": 0.8125,
+      "ci_low": 0.7229756303456031,
+      "ci_high": 0.877976277476387,
+      "unknown_rate": 0.0
+    },
+    {
+      "scope": "all",
+      "check": "Pinned-Dependencies",
+      "label": "pinned dependencies",
+      "repos_with_result": 96,
+      "applicable": 87,
+      "unknown": 9,
+      "low": 58,
+      "low_rate": 0.6666666666666666,
+      "ci_low": 0.5624216326943015,
+      "ci_high": 0.7568153688556492,
+      "unknown_rate": 0.09375
+    },
+    {
+      "scope": "all",
+      "check": "Code-Review",
+      "label": "code review",
+      "repos_with_result": 96,
+      "applicable": 96,
+      "unknown": 0,
+      "low": 62,
+      "low_rate": 0.6458333333333334,
+      "ci_low": 0.546241158747365,
+      "ci_high": 0.734203064902897,
+      "unknown_rate": 0.0
+    }
+  ],
+  "checks_min_applicable": 10,
+  "checks_excluded_small_denominator": 1,
+  "missing_reasons": {
+    "no_source_repo": 2,
+    "scorecard_unavailable": 31
+  },
+  "max_observed_depth": 6,
+  "thresholds": {
+    "low_score": 5.0,
+    "good_score": 7.0
+  }
+}

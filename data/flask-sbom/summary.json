@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-08T18:07:32.002804Z",
+  "roots": 1,
+  "ecosystems": [
+    "PyPI"
+  ],
+  "dependencies": 6,
+  "known_scores": 5,
+  "unknown_scores": 1,
+  "unknown_rate": 0.16666666666666666,
+  "low_scores": 0,
+  "vulnerable": 0,
+  "weak": 0,
+  "weak_rate": 0.0,
+  "hidden_weak": 0,
+  "hidden_weak_rate": 0.0,
+  "direct_weak": 0,
+  "direct_rate": 0.0,
+  "roots_with_weak": 0,
+  "roots_with_hidden_weak": 0,
+  "good_roots": 1,
+  "good_roots_with_weak": 0,
+  "good_roots_with_hidden_weak": 0,
+  "repos_with_scorecard": 7,
+  "repos_with_result": 6,
+  "scorecard_sources": {
+    "deps.dev": 3,
+    "scorecard_api": 3
+  },
+  "scorecard_date_min": "2026-08-24T00:00:00Z",
+  "scorecard_date_max": "2026-11-30",
+  "shared_packages": 0,
+  "shared_weak_packages": 0,
+  "checks_below_low": [],
+  "checks_min_applicable": 10,
+  "checks_excluded_small_denominator": 14,
+  "missing_reasons": {
+    "scorecard_unavailable": 1
+  },
+  "max_observed_depth": 1,
+  "thresholds": {
+    "low_score": 5.0,
+    "good_score": 7.0
+  }
+}

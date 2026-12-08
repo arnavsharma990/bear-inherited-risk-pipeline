@@ -1,0 +1,79 @@
+{
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 594944,
+      "sha256": "6b6bbeb55b9b3c866e9ccce6fe6ee9e2c9fda9ef48cfca008920622f7f746734"
+    },
+    {
+      "path": "observations.jsonl",
+      "bytes": 30166,
+      "sha256": "b3b9563d340a55e0d90eb5569ba691faf6ed4560258b40b3821ce1e22ed9dd14"
+    },
+    {
+      "path": "report.html",
+      "bytes": 10725,
+      "sha256": "6e0040d32ce4192b9811b801789b11e259387a293bd5d495b3795c7ae3038f7e"
+    },
+    {
+      "path": "report.md",
+      "bytes": 7274,
+      "sha256": "9315dd37e57a001bac6fb312173a2b56a05c1707f5574845de9c449b66a32772"
+    },
+    {
+      "path": "run_metadata.json",
+      "bytes": 852,
+      "sha256": "c6f9f96c3c8b8e7c5e561aea69fb45acb51cfe4b6821957abfb8522a2f1fca70"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 2804,
+      "sha256": "cabf359cb86e2fa0f84d300a235eca18e8c87eaeed45d2f6a8ff231e20bfe937"
+    },
+    {
+      "path": "tables/check_prevalence.csv",
+      "bytes": 1791,
+      "sha256": "9d2f8c83b66cbb4a3cc18f51fc040469a5a61ba759a5e6f2a43cc4be4b492d5a"
+    },
+    {
+      "path": "tables/check_prevalence_by_ecosystem.csv",
+      "bytes": 6104,
+      "sha256": "28b57a56fe2f9df5925352b4c36294449e667bb218366a72927e6aef6665e125"
+    },
+    {
+      "path": "tables/depth_distribution.csv",
+      "bytes": 264,
+      "sha256": "f87875f1aad762fdc1feb480c04a5d7eeea979e2e8cb42776f9e81525fbb1c82"
+    },
+    {
+      "path": "tables/ecosystem_summary.csv",
+      "bytes": 282,
+      "sha256": "c9c510119f3462ca737363611118b76ef93e8a45f1d12f273744c3e7296e185b"
+    },
+    {
+      "path": "tables/missing_data.csv",
+      "bytes": 116,
+      "sha256": "f1ee2165c04cf8fb666b37769a686f8acfd80d916b9dd71b7b10a33693141f75"
+    },
+    {
+      "path": "tables/packages.csv",
+      "bytes": 9388,
+      "sha256": "1b7b458b99a72a08bf056bd7d19dd8a49f0aa7221765d25dd2e25941f8de1340"
+    },
+    {
+      "path": "tables/roots.csv",
+      "bytes": 1080,
+      "sha256": "d93da22842b79fa24c80d76a8a5b35ae4cebbce6ea0c4dbebf3ab26b8ac3a744"
+    },
+    {
+      "path": "tables/shared_packages.csv",
+      "bytes": 6062,
+      "sha256": "c81491b2ff0ab6e785cb8ec0781bc04bbd9e276ba2627dc785e3c6af326440c3"
+    },
+    {
+      "path": "tables/threshold_sensitivity.csv",
+      "bytes": 367,
+      "sha256": "8bede12ed44671c75149f1d29af35ca66db2b3693503eb253b9ce82581c858fe"
+    }
+  ]
+}
