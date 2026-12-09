@@ -79,9 +79,11 @@ include both small and large trees. This is a **convenience sample**. It cannot
 support an ecosystem-wide rate.
 
 `bearpipe sample` implements a deterministic hash sample over a candidate pool.
-It is reproducible and balanced by ecosystem, but it is not a probability sample
-and not a Criticality Score stratification. A production design needs a sampling
-frame, a stratification variable, and a documented inclusion probability.
+It is reproducible and balanced by ecosystem, but the candidate pool is not a
+documented frame and inclusion probabilities are not recorded, so it cannot
+support design-based inference. It is also not a Criticality Score
+stratification. A production design needs a complete sampling frame, a
+stratification variable, and a documented inclusion probability.
 
 Phase one is a set of case studies, not a prevalence estimate; the selection
 criteria and supported claims are in

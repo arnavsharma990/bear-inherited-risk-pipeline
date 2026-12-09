@@ -59,11 +59,11 @@ Two optional stratifiers, in order of preference:
 Do not stratify by the outcome (observed weakness). That would guarantee the
 headline rate.
 
-Within a stratum, use a probability sample. The existing deterministic hash
-sampler is reproducible but not probability-based; phase two needs a documented
-random draw with a recorded seed and inclusion probabilities. Proportional or
-Neyman allocation across ecosystems is acceptable; equal allocation is better
-for between-ecosystem comparisons.
+Within a stratum, use a probability sample. A seeded hash over a complete frame
+is acceptable and keeps the draw reproducible; what phase one lacks is the
+complete frame and recorded inclusion probabilities, not randomness. Phase two
+needs both. Proportional or Neyman allocation across ecosystems is acceptable;
+equal allocation is better for between-ecosystem comparisons.
 
 ## 3. Avoid nesting, or model it
 
@@ -167,9 +167,10 @@ Phase two does not need a new architecture. It keeps:
 - Syft and GUAC as optional artifact-level validation, not core inputs.
 - Separate reporting of root score and inherited tree risk.
 
-The likely code addition is a population sampler: read a frame, apply the
-inclusion rule, draw within strata with a recorded seed, and emit the same
-`roots` config the current pipeline already consumes. Analysis code should not
+The likely code addition is a frame-aware sampler: read a complete frame, apply
+the inclusion rule, draw within strata with a recorded seed, record inclusion
+probabilities, and emit the same `roots` config the current pipeline already
+consumes. The existing hash logic can be reused; analysis code should not
 change.
 
 ## 8. Questions for the working group
