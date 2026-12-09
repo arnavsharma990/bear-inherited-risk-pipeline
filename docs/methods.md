@@ -83,6 +83,12 @@ It is reproducible and balanced by ecosystem, but it is not a probability sample
 and not a Criticality Score stratification. A production design needs a sampling
 frame, a stratification variable, and a documented inclusion probability.
 
+Phase one is a set of case studies, not a prevalence estimate; the selection
+criteria and supported claims are in
+[`pilot-writeup.md`](pilot-writeup.md). The design for a probability sample,
+including stratification, clustering, and sample-size calculations from the
+pilot variance, is in [`phase-two.md`](phase-two.md).
+
 ## Thresholds
 
 The default low cut-off is 5.0 out of 10. This is a reporting convention, not a
@@ -146,7 +152,8 @@ committed run passes.
 ## What would change with more time
 
 - Replace the convenience sample with a documented sampling frame, possibly
-  stratified by Criticality Score or download counts.
+  stratified by Criticality Score or download counts. The phase-two design is in
+  [`phase-two.md`](phase-two.md).
 - Compare registry graphs with lockfiles and SBOMs from real builds, and report
   disagreement as its own signal.
 - Add per-root confidence intervals and account for multiple comparisons across

@@ -14,6 +14,11 @@ Start with the generated report ([Markdown](data/pilot/report.md) or
 [HTML](data/pilot/report.html)), then read [`docs/methods.md`](docs/methods.md)
 for the method and its limits.
 
+This is a **case-study pilot**, not a prevalence estimate. The selection
+criteria and the claims it can support are in
+[`docs/pilot-writeup.md`](docs/pilot-writeup.md). The design for a sample that
+can support ecosystem estimates is in [`docs/phase-two.md`](docs/phase-two.md).
+
 ## The three questions
 
 | BEAR question | What this pilot does |
@@ -56,8 +61,12 @@ Examples from the run: `express@5.3.0` has an overall score of 8.9 but 22 of its
 Cargo roots.
 
 These numbers describe **this curated pilot**, not an ecosystem. The sample was
-chosen to exercise four package formats, not drawn randomly. See
-[`docs/methods.md`](docs/methods.md) for the full method and threats to validity.
+chosen to exercise four package formats, not drawn randomly. Read them as case
+studies ("in these trees we observed…"), not as "X% of projects do…". See
+[`docs/pilot-writeup.md`](docs/pilot-writeup.md) for the selection criteria and
+the claim ladder, [`docs/phase-two.md`](docs/phase-two.md) for the sampling
+design, and [`docs/methods.md`](docs/methods.md) for the full method and threats
+to validity.
 
 ## Quick start
 
@@ -128,8 +137,10 @@ first thing to revisit if BEAR wants those ecosystems.
 
 **Sampling.** The pilot is curated and the repository includes a deterministic
 hash sampler for convenience samples. It is not a Criticality Score stratified
-sample. Any claim about an ecosystem needs a real sampling frame; the code is
-structured so that replacing `roots` is the only change.
+sample. Any claim about an ecosystem needs a real sampling frame and a
+probability draw; phase two is designed in
+[`docs/phase-two.md`](docs/phase-two.md). The code is structured so that
+replacing `roots` is the only change.
 
 **Thresholds.** The low cut-off defaults to 5.0 and is configurable. The report
 shows a sensitivity grid from 3.0 to 8.0, and the per-package CSVs keep the
