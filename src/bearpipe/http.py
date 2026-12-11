@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import json
 import random
 import threading
@@ -63,10 +64,8 @@ class HttpClient:
         return Response(200, data, None, True)
 
     def _write_cache(self, path: Path, data: Any) -> None:
-        try:
+        with contextlib.suppress(OSError):
             write_json(path, data)
-        except OSError:
-            pass
 
     def _wait(self) -> None:
         if self.min_interval <= 0:

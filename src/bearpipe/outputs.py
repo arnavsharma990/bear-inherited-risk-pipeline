@@ -4,11 +4,12 @@ import csv
 import hashlib
 import html
 import json
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
-from .util import fmt_score, ensure_dir, sha256_json, write_json
 from .dashboard import render_dashboard
+from .util import ensure_dir, fmt_score, sha256_json, write_json
 
 CSV_SCHEMAS = {
     "ecosystem_summary.csv": [

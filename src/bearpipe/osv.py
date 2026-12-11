@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
 from .http import HttpClient
 from .purl import OSV_ECOSYSTEM, normalize_name
@@ -120,7 +121,7 @@ def query_batch(
                 }
             continue
 
-        for item, result in zip(chunk, returned):
+        for item, result in zip(chunk, returned, strict=True):
             key = osv_key(item["system"], item["name"], item["version"])
             if result.get("next_page_token"):
                 results[key] = query_one(client, item["system"], item["name"], item["version"])

@@ -3,8 +3,8 @@ from __future__ import annotations
 import math
 import statistics
 from collections import defaultdict
-from typing import Any, Iterable
-
+from collections.abc import Iterable
+from typing import Any
 
 LOW_DEFAULT = 5.0
 CHECK_MIN_APPLICABLE = 10
