@@ -94,3 +94,21 @@ def test_package_rows_explain_missing_scores(make_dataset) -> None:
     assert unknown["repo_status"] == "unknown"
     assert packages["pkg:npm/clean@1.0.0"]["missing_reason"] is None
 
+
+def test_risk_bands_cover_every_package(make_dataset) -> None:
+    result = analyze(make_dataset)
+    bands = {row["band"]: row for row in result["bands"]}
+    assert sum(row["packages"] for row in result["bands"]) == len(result["packages"])
+    assert bands["unknown"]["packages"] == 1
+    assert bands["low"]["packages"] == 3
+    assert result["summary"]["risk_bands"]["unknown"] == 1
+
+
+def test_concentration_is_cumulative(make_dataset) -> None:
+    result = analyze(make_dataset)
+    concentration = result["concentration"]
+    assert concentration
+    assert concentration[-1]["cumulative_share"] == 1.0
+    assert concentration[0]["purl"] == "pkg:npm/trans-weak@2.0.0"
+    assert result["summary"]["shared_weak_root_edges"] == 2
+

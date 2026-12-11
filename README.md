@@ -1,259 +1,295 @@
-# Inherited supply-chain risk: a reproducible BEAR pilot
+# BEAR: Inherited Supply-Chain Risk
 
-`bearpipe` measures the risk a project **inherits** from its resolved dependency
-tree, rather than the risk it reports about itself. It combines resolved graphs
-from [deps.dev](https://deps.dev/), [OpenSSF Scorecard](https://securityscorecards.dev/),
-and [OSV](https://osv.dev/), and it keeps missing data visible instead of
-treating it as safe.
+**Do healthy projects inherit unhealthy dependencies?**
 
-This is a prototype for the OpenSSF **BEAR** project. It is intentionally small
-enough to audit and structured so the sample, thresholds, and outputs can be
-replaced by the BEAR working group without rewriting the pipeline.
+A reproducible pipeline and interactive observatory for measuring supply-chain risk that a
+project inherits from its resolved dependency tree, rather than risk it declares about itself.
 
-Start with the generated report ([Markdown](data/pilot/report.md) or
-[HTML](data/pilot/report.html)), then read [`docs/methods.md`](docs/methods.md)
-for the method and its limits.
+`Python 3.10+` · `stdlib-only pipeline` · `OpenSSF Scorecard` · `deps.dev` · `OSV` · `Syft/GUAC`
 
-This is a **case-study pilot**, not a prevalence estimate. The selection
-criteria and the claims it can support are in
-[`docs/pilot-writeup.md`](docs/pilot-writeup.md). The design for a sample that
-can support ecosystem estimates is in [`docs/phase-two.md`](docs/phase-two.md).
+This is a prototype for the **BEAR Mentorship Project: Measuring Inherited Supply Chain Risk
+Across Open Source Ecosystems** (OpenSSF, Winter 2027). It is phase one: eight documented
+case studies, a working pipeline, and a UI designed for the analysis phase.
+
+---
 
 ## The three questions
 
-| BEAR question | What this pilot does |
+The BEAR project asks three questions. `bearpipe` has an explicit output for each:
+
+| Question | Where it is answered |
 | --- | --- |
-| Where are the common check gaps? | Repo-level prevalence for each Scorecard check, with denominators, unknown counts, and Wilson 95% intervals. |
-| How much risk is hidden in the dependency tree? | Root vs dependency scores, direct vs transitive weakness, depth profile, and truncation flags. |
-| Which weak packages are shared? | Package versions ranked by how many root trees contain them, with low-score and advisory evidence. |
+| **1. Common security gaps** — which Scorecard checks fail most, and does it differ by ecosystem? | `tables/check_prevalence.csv`, `tables/check_prevalence_by_ecosystem.csv`, dashboard *Overview* |
+| **2. Hidden dependency risk** — how often do well-scored projects depend on weak or vulnerable packages? | `summary.json`, `tables/roots.csv`, dashboard *Overview* and *Dependency explorer* |
+| **3. Shared weak points** — do many projects rely on the same few weak packages? | `tables/shared_packages.csv`, `tables/concentration.csv`, dashboard *Shared risk* |
+
+---
+
+## What is in the prototype
+
+- **Collector** — resolved dependency graphs from deps.dev, source-repo mapping, OpenSSF
+  Scorecard results (with a dated deps.dev fallback), and OSV advisories, all behind a
+  content-addressed HTTP cache.
+- **Analysis** — per-root, per-depth and per-package metrics; Wilson intervals; unknown-score
+  reasons; threshold sensitivity; risk bands; shared-package concentration.
+- **Interactive dashboard** — one self-contained HTML file with an ecosystem overview, a
+  radial *blast radius* explorer, a shared-risk view, and a method/coverage view. No CDN, no
+  build step, works offline from a `file://` URL.
+- **Reports** — Markdown and HTML generated from the same analysis.
+- **Tests** — 50+ unit tests covering graph traversal, purl handling, Scorecard parsing, OSV
+  normalization, config validation, analysis, outputs, SBOM comparison, the collector, and the
+  dashboard.
+
+---
 
 ## Pilot at a glance
 
-The committed run is `data/pilot`: eight curated roots across npm, PyPI, Maven,
-and Cargo, resolved with deps.dev on 2026-12-08.
+Eight roots across npm, PyPI, Maven and Cargo; 172 dependency observations; 123 unique package
+versions. These are **case-study counts, not ecosystem rates**.
 
-| Metric | Value |
-| --- | --- |
-| Roots / ecosystems | 8 / npm, PyPI, Maven, Cargo |
-| Dependency observations | 172 (123 unique package versions) |
-| Known overall Scorecard score | 139 / 172 (80.8%) |
-| Low score (< 5.0) or public advisory | 59 / 172 (34.3%) |
-| Weak observations at depth 2+ | 42 / 172 (24.4%) |
-| Roots with at least one weak dependency | 6 / 8 |
-| Roots with at least one hidden weak dependency | 5 / 8 |
-| Good roots (score >= 7.0) that still inherit weakness | 2 / 3 |
-| Weak package versions shared by more than one root | 17 |
+| Observation | Count |
+| --- | ---: |
+| Dependency observations carrying a low score or public advisory | 59 / 172 (34.3%) |
+| Weak observations at depth 2 or deeper | 42 |
+| Roots containing at least one weak dependency | 6 / 8 |
+| Roots hiding weakness below direct dependencies | 5 / 8 |
+| Good-scoring roots (≥ 7.0) that still inherit weakness | 2 / 3 |
+| Observations with no overall score (unknown, never "safe") | 33 / 172 (19.2%) |
+| Weak package versions shared by 2+ roots | 17 |
 
-Common check gaps in this sample:
+The pilot's point is the gap: **a root can score well and still resolve a risky tree**. Root
+Scorecard score describes the project's own repository practices; inherited risk describes what
+it pulls in.
 
-| Scorecard check | Applicable repos | Below 5.0 | Rate (95% CI) |
-| --- | --- | --- | --- |
-| CII-Best-Practices | 96 | 93 | 96.9% (91–99%) |
-| Branch-Protection | 73 | 67 | 91.8% (83–96%) |
-| Fuzzing | 96 | 78 | 81.2% (72–88%) |
-| Pinned-Dependencies | 87 | 58 | 66.7% (56–76%) |
-| Code-Review | 96 | 62 | 64.6% (55–73%) |
-| Maintained | 96 | 62 | 64.6% (55–73%) |
+---
 
-Examples from the run: `express@5.3.0` has an overall score of 8.9 but 22 of its
-67 dependencies are weak, 16 of them below depth 1. `serde_json@1.0.133` scores
-6.5 and carries 17 weak dependencies. `quote@1.0.47` is weak and appears in both
-Cargo roots.
+## Dashboard
 
-These numbers describe **this curated pilot**, not an ecosystem. The sample was
-chosen to exercise four package formats, not drawn randomly. Read them as case
-studies ("in these trees we observed…"), not as "X% of projects do…". See
-[`docs/pilot-writeup.md`](docs/pilot-writeup.md) for the selection criteria and
-the claim ladder, [`docs/phase-two.md`](docs/phase-two.md) for the sampling
-design, and [`docs/methods.md`](docs/methods.md) for the full method and threats
-to validity.
+`dashboard.html` is generated by every `bearpipe analyze` run (and by `bearpipe dashboard`).
 
-## Quick start
+![Observatory overview](docs/dashboard-overview.png)
+
+*Overview: the inheritance gap, failing checks with confidence intervals, ecosystem profile,
+risk by depth, score bands, threshold sensitivity and missing-score reasons.*
+
+![Dependency explorer](docs/dashboard-explorer.png)
+
+*Explorer: filter a root's resolved tree and inspect its radial blast radius. Selecting a node
+highlights the path from the root and opens its checks and advisories.*
 
 ```bash
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -e '.[dev]'
-
-# Re-analyze the committed dataset with no network access.
-bearpipe analyze --data data/pilot
-
-# Or collect a fresh run (network required; results are cached).
-bearpipe run --config config/pilot-2026-12.json --out data/run
-
-# Rebuild a deterministic convenience sample from a candidate pool.
-bearpipe sample --candidates config/candidates.json --per-ecosystem 2 \
-  --out config/generated.json
-
-pytest
-./scripts/verify_reproducible.sh
+open data/pilot/dashboard.html
 ```
 
-`bearpipe analyze` writes the report, tables, and manifest in place. The
-committed outputs are reproducible: `scripts/verify_reproducible.sh` re-runs the
-analysis in a temporary copy and compares byte-for-byte.
+- **Overview** — KPI strip, the *inheritance gap* scatter (root score vs. tree risk), failing
+  checks with Wilson intervals, ecosystem composition, risk by depth, score bands, threshold
+  sensitivity, and missing-score reasons.
+- **Dependency explorer** — choose a root, search/filter the tree, and inspect the radial blast
+  radius. Node colour is the dependency's Scorecard score; a red ring marks a public advisory.
+  Selecting a node highlights the path from the root and opens its checks and advisories.
+- **Shared risk** — the packages that concentrate weakness across roots, ranked by how many
+  root trees reach them.
+- **Method & coverage** — the claim ladder, coverage, data sources, thresholds, and
+  reproducibility metadata.
 
-## Pipeline
+The dashboard is plain HTML/CSS/JavaScript with inline SVG charts. It reads an embedded copy of
+the analysis, so it can be shared as a single file without a server.
+
+---
+
+## Architecture
 
 ```text
-config roots
-    |
-    v
-deps.dev :dependencies  ---> resolved graph, depth, truncation
-    |
-    +--> deps.dev relatedProjects --> source repository
-    |         |
-    |         +--> Scorecard API --> overall + per-check scores
-    |         |         (deps.dev snapshot fallback, source and date recorded)
-    |         |
-    |         +--> OSV querybatch --> public advisories
-    |
-    v
-analysis: check prevalence, root vs dependency, depth, shared weak packages
-    |
-    v
-dataset.json + observations.jsonl + CSVs + summary.json + report.md/html + manifest
+config/*.json
+     │
+     ▼
+┌──────────────────────────── bearpipe collect ────────────────────────────┐
+│  deps.dev :dependencies   resolved graph → BFS depth → caps → truncation  │
+│  deps.dev version        relatedProjects (SOURCE_REPO), advisoryKeys     │
+│  Scorecard API           overall + per-check scores (deps.dev fallback)  │
+│  OSV /querybatch         public advisory IDs and metadata                 │
+│  HTTP cache              content-addressed, offline-capable              │
+└──────────────────────────────────┬───────────────────────────────────────┘
+                                   ▼
+                            dataset.json
+                                   │
+                                   ▼
+┌──────────────────────────── bearpipe analyze ────────────────────────────┐
+│  roots · packages · depths · checks · missing · thresholds · bands       │
+│  Wilson intervals · per-root profiles · shared-package concentration     │
+└──────────────────────────────────┬───────────────────────────────────────┘
+                                   ▼
+        summary.json · observations.jsonl · 11 CSV tables · manifest.json
+        report.md · report.html · dashboard.html · run_metadata.json
 ```
 
-Everything is content-addressed and cached under `<out>/cache`, so a rerun with
-the same cache is offline and fast. `--refresh` bypasses the cache; `--offline`
-uses only the cache.
+Design notes: a dependency observation is one package version reached from one root; check
+prevalence uses repositories, not packages; unknown is never treated as passing; no source
+repository is guessed when deps.dev returns several candidates.
 
-## Data sources and a real coverage boundary
+---
 
-| Stage | Source | Notes |
-| --- | --- | --- |
-| Resolved graph | deps.dev v3 `GetDependencies` | npm, PyPI, Maven, and Cargo only |
-| Source repository | deps.dev `relatedProjects` (`SOURCE_REPO`) | ambiguous or missing mappings are not guessed |
-| Check scores | Scorecard API, deps.dev fallback | source, date, commit, and tool version recorded |
-| Advisories | OSV `/v1/querybatch`, `/v1/query` | public advisories only |
+## Quickstart
 
-deps.dev does not return resolved graphs for Go or NuGet. The pipeline **fails
-explicitly** for those systems instead of silently substituting a manifest or a
-guessed graph. This is a documented boundary, not a hidden one, and it is the
-first thing to revisit if BEAR wants those ecosystems.
+The pipeline has no third-party runtime dependencies.
 
-## Design decisions
+```bash
+git clone https://github.com/arnavsharma990/bear-inherited-risk-pipeline.git
+cd bear-inherited-risk-pipeline
 
-**Sampling.** The pilot is curated and the repository includes a deterministic
-hash sampler for convenience samples. It is not a Criticality Score stratified
-sample. Any claim about an ecosystem needs a real sampling frame and a
-probability draw; phase two is designed in
-[`docs/phase-two.md`](docs/phase-two.md). The code is structured so that
-replacing `roots` is the only change.
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -e ".[dev]"
 
-**Thresholds.** The low cut-off defaults to 5.0 and is configurable. The report
-shows a sensitivity grid from 3.0 to 8.0, and the per-package CSVs keep the
-underlying scores so any reader can recompute at a different cut-off. The
-threshold is a reporting choice, not a property of the data.
+# Run the tests
+pytest
 
-**Missing data.** A missing score is `unknown`, never zero and never passing.
-`missing_data.csv` splits unknowns into: no source repository, ambiguous source
-repository, no Scorecard result, and a result without an overall score.
+# Re-analyze the committed pilot dataset (offline, no network)
+bearpipe analyze --data data/pilot
 
-**Dependency depth.** Depth is the shortest path from the root, computed with
-BFS over the resolved graph. The run records `max_depth`, `max_nodes_per_root`,
-and per-root `truncated` flags so a capped result cannot be mistaken for a
-complete one.
+# Open the generated observatory
+open data/pilot/dashboard.html
+```
 
-**Fair reporting.** Low Scorecard scores are hygiene signals, not evidence of a
-breach or of maintainer negligence. OSV matches are public advisories, not proof
-that a vulnerable path is reachable or exploitable. New vulnerabilities found
-during analysis should go privately to maintainers, never into a public report.
+To collect fresh data (network required):
+
+```bash
+bearpipe run --config config/pilot-2026-12.json --out data/pilot-fresh
+```
+
+To use the committed HTTP cache without touching the network:
+
+```bash
+bearpipe run --config config/pilot-2026-12.json --out data/pilot --offline
+```
+
+---
+
+## CLI
+
+```text
+bearpipe run        --config CONFIG --out DIR [--refresh] [--offline]
+bearpipe collect    --config CONFIG --out DIR [--refresh] [--offline]
+bearpipe analyze    --data DIR [--low-score N] [--good-score N]
+bearpipe dashboard  --data DIR [--out FILE] [--low-score N] [--good-score N]
+bearpipe sample     --candidates FILE --per-ecosystem N --seed S --out FILE
+bearpipe sbom       --data DIR --root PURL --sbom FILE [--out FILE]
+bearpipe guac       --data DIR --root PURL --out FILE
+```
+
+`sample` draws a deterministic hash sample from a candidate pool. It is reproducible and
+ecosystem-balanced, but the pool is not a documented sampling frame, so it cannot support
+design-based inference. `docs/phase-two.md` specifies what a probability sample needs.
+
+---
 
 ## Outputs
 
-```text
-data/pilot/
-  dataset.json              raw enriched graph, scores, advisories, run metadata
-  observations.jsonl        one row per (root, dependency) observation
-  summary.json              headline counts and findings
-  report.md / report.html   generated narrative with tables
-  run_metadata.json         tool, platform, timing, config hash, sources
-  manifest.json             sha256 for every output file
-  tables/
-    ecosystem_summary.csv
-    roots.csv
-    packages.csv
-    shared_packages.csv
-    check_prevalence.csv
-    check_prevalence_by_ecosystem.csv
-    depth_distribution.csv
-    missing_data.csv
-    threshold_sensitivity.csv
-```
+Every analyzed run writes:
 
-`manifest.json` excludes the cache and hashes everything else, so a reviewer
-can verify that a reported number came from the committed data.
+| File | Contents |
+| --- | --- |
+| `summary.json` | Headline metrics, coverage, thresholds, failing checks |
+| `tables/roots.csv` | Per-root profile: root score, weak/hidden/unknown, median and worst dependency score |
+| `tables/packages.csv` | Per unique package version: score, advisories, roots reached, depth range |
+| `tables/shared_packages.csv` | Packages reached from 2+ roots, with the root list |
+| `tables/concentration.csv` | Cumulative root exposure of shared weak packages |
+| `tables/check_prevalence.csv` | Check failure rates with Wilson 95% intervals |
+| `tables/check_prevalence_by_ecosystem.csv` | The same, split by ecosystem |
+| `tables/depth_distribution.csv` | Observations, weak and unknown by depth |
+| `tables/missing_data.csv` | Unknown-score counts by ecosystem and reason |
+| `tables/threshold_sensitivity.csv` | Counts across the 3.0–8.0 cut-off grid |
+| `tables/risk_bands.csv` | Unique package versions by score band |
+| `tables/ecosystem_summary.csv` | Per-ecosystem rollup |
+| `observations.jsonl` | One row per dependency observation |
+| `report.md`, `report.html` | Human-readable report |
+| `dashboard.html` | Interactive observatory |
+| `manifest.json` | Byte size and SHA-256 for every output |
+| `run_metadata.json` | Tool, Python, platform, timing, config hash, endpoints, cache stats |
 
-## SBOM and GUAC (optional)
+`scripts/verify_reproducible.sh` re-analyzes the committed pilot offline and compares every
+generated file byte-for-byte.
 
-The core analysis does not require Syft or GUAC. The integration is deliberately
-artifact-level, because a graph from a registry and an SBOM from a build can
-disagree.
+---
 
-**Syft comparison.** `bearpipe sbom` accepts Syft JSON or CycloneDX JSON and
-compares it with one collected root:
+## Method in brief
 
-```bash
-syft dir:. -o cyclonedx-json > sbom.cdx.json
-bearpipe sbom --data data/flask-sbom --root pkg:pypi/flask@3.1.3 \
-  --sbom sbom.cdx.json --out comparison.json
-```
+1. Fetch a resolved graph from deps.dev, traverse breadth-first from the `SELF` node, and cap
+   by depth and node count. A cap that changes the result sets `truncated: true` with a reason.
+2. Map each package version to its source repository from deps.dev `relatedProjects`
+   (`SOURCE_REPO` only). Zero candidates → `unknown`; several → `ambiguous`, never a guess.
+3. Fetch Scorecard per repository. `-1` ("not applicable") and out-of-range values become
+   `null`/unknown. A repository with a result but no valid check score stays in the
+   denominator as unknown.
+4. Query OSV in batches and union OSV IDs with deps.dev advisory keys. Differences are kept as
+   `discrepancy`.
+5. Report a dependency as **weak** when its overall score is below the cut-off **or** it has a
+   public advisory. The union counts once.
+6. Report rates over dependency observations, but check prevalence over repositories, so one
+   multi-package repository cannot inflate a check's denominator.
+7. Never impute a missing score. Unknown is excluded from score-based rates and reported as its
+   own coverage number.
 
-The committed example compares a real Syft scan of a Flask 3.1.3 virtualenv:
-7 / 7 expected packages matched exactly and 0 were missing. The seven extras are
-the scanner environment (`pip`, `requests`, and its dependencies).
+The default low cut-off is 5.0 and the good-root cut-off is 7.0. Both are reporting
+conventions, not natural boundaries, and the report shows a sensitivity grid from 3.0 to 8.0.
 
-**GUAC verification.** `bearpipe guac` exports CycloneDX 1.5 for one root, and
-`scripts/run_guac.sh` starts a disposable GUAC backend, ingests the document, and
-checks that GUAC returns the same packages and edges. The committed run returned
-7 / 7 packages and 8 / 8 edges with nothing missing. See
-[`docs/guac-syft.md`](docs/guac-syft.md).
+More detail: [`docs/methods.md`](docs/methods.md), [`docs/pilot-writeup.md`](docs/pilot-writeup.md),
+[`docs/phase-two.md`](docs/phase-two.md), [`docs/guac-syft.md`](docs/guac-syft.md),
+[`docs/bear-mapping.md`](docs/bear-mapping.md).
 
-GUAC is a verification layer here, not a second source of truth. The report does
-not use GUAC to claim reachability or exploitability.
+---
 
-## Tests and CI
+## What this pilot can and cannot claim
 
-- 42 unit tests use synthetic fixtures and never touch the network.
-- `scripts/verify_reproducible.sh` proves the committed pilot outputs are stable.
-- CI runs the tests on Python 3.11 and 3.12 and runs the reproducibility check
-  offline.
+| Claim | Supported? |
+| --- | --- |
+| "In these eight trees we observed…" | Yes |
+| "The pipeline measures depth, missing data and sharing…" | Yes |
+| "X% of projects in ecosystem E inherit risk." | No — no sampling frame, no random draw |
+| "Ecosystem A differs from B." | No — two roots per ecosystem |
 
-## Limitations
+The roots were chosen to cover four package formats and a range of graph sizes. They are not
+independent: `body-parser` is part of the Express tree, and Cargo roots share transitive
+packages. Phase two addresses nesting, stratification, power and pre-registration in
+[`docs/phase-two.md`](docs/phase-two.md).
 
-- The sample is curated and small. Confidence intervals are wide on purpose.
-- Scorecard coverage depends on deps.dev's repository mapping; stale mappings
-  show up as `unknown` rather than being corrected by guessing.
-- The graph is a registry resolution, not a lockfile from a specific build.
-- OSV matches are advisory presence, not exploitability.
-- Go and NuGet are not resolved by deps.dev and are rejected explicitly.
-- GUAC and Syft are optional; they are not required to reproduce the pilot.
+### Fairness
+
+- Low scores describe hygiene signals, not maintainer intent or competence.
+- OSV matches are advisory presence, not proof of reachability or exploitability.
+- Only public advisories are shown. A new issue would go privately to maintainers, not here.
+- The sample is curated, not random. Results describe this pilot only.
+
+---
 
 ## Repository layout
 
 ```text
-src/bearpipe/
-  collect.py     graph, repository, Scorecard, and OSV collection
-  depsdev.py     deps.dev URLs and graph normalization
-  scorecard.py   Scorecard API client with deps.dev fallback
-  osv.py         OSV batch/query client with pagination
-  analysis.py    prevalence, depth, missing data, shared packages
-  outputs.py     CSV, JSONL, Markdown, HTML, manifest
-  sbom.py        Syft/CycloneDX comparison and GUAC export
-  cli.py         command-line entry point
-tests/           synthetic fixtures, no network
-config/          pilot configs and candidate pool
-data/            committed pilot outputs and SBOM/GUAC example
-docs/            method and integration notes
-scripts/         reproducibility and GUAC helpers
+src/bearpipe/        pipeline package
+  cli.py             command line
+  collect.py         graph, repo, Scorecard, OSV collection
+  depsdev.py         deps.dev v3 client
+  scorecard.py       Scorecard API + deps.dev fallback
+  osv.py             OSV batch queries and normalization
+  sbom.py            Syft/CycloneDX loading, comparison, export
+  purl.py            purl normalization and parsing
+  graph.py           BFS, caps, edge filtering
+  analysis.py        metrics, intervals, bands, concentration
+  outputs.py         CSV/JSON/Markdown/HTML writers
+  dashboard.py       self-contained observatory
+  config.py          config validation and hashing
+  http.py            cached, retrying JSON client
+config/              committed run configurations
+data/pilot/          committed pilot dataset and generated outputs
+data/flask-sbom/     Syft/GUAC artifact-level example
+docs/                method, phase-two design, SBOM/GUAC notes
+scripts/             reproducibility and GUAC verification
+tests/               unit tests and fixtures
 ```
+
+---
 
 ## License
 
-Apache-2.0. See [`LICENSE`](LICENSE).
-
-Maintained by [Arnav Sharma](https://github.com/arnavsharma990) as a BEAR
-prototype. Feedback and corrections are welcome, especially on sampling,
-fairness, and thresholds.
+Apache-2.0. This prototype is independent work prepared for the BEAR mentorship application;
+it uses only public data and does not disclose new vulnerability details.

@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import pytest
-
 from bearpipe.graph import bfs_depths, build_adjacency, filter_edges, select_nodes
 
 

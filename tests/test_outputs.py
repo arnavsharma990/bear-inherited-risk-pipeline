@@ -23,6 +23,7 @@ def test_write_outputs_creates_expected_files(tmp_path, make_dataset) -> None:
         "run_metadata.json",
         "report.md",
         "report.html",
+        "dashboard.html",
         "manifest.json",
     ):
         assert (tmp_path / name).exists(), name
@@ -56,6 +57,8 @@ def test_report_contains_three_questions(tmp_path, make_dataset) -> None:
     assert "Question 2" in report
     assert "Question 3" in report
     assert "Unknown is not safe" in report
+    assert "Risk bands" in report
+    assert "Concentration of shared weakness" in report
     html = (tmp_path / "report.html").read_text(encoding="utf-8")
     assert "<table>" in html
     assert "Question 2" in html

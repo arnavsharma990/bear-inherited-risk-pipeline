@@ -19,6 +19,7 @@ for file in \
   observations.jsonl \
   report.md \
   report.html \
+  dashboard.html \
   manifest.json \
   tables/ecosystem_summary.csv \
   tables/roots.csv \
@@ -28,7 +29,9 @@ for file in \
   tables/check_prevalence_by_ecosystem.csv \
   tables/depth_distribution.csv \
   tables/missing_data.csv \
-  tables/threshold_sensitivity.csv
+  tables/threshold_sensitivity.csv \
+  tables/risk_bands.csv \
+  tables/concentration.csv
 do
   if ! cmp -s "$ROOT/data/pilot/$file" "$TMP/run/$file"; then
     echo "not reproducible: $file" >&2

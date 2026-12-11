@@ -16,8 +16,10 @@ Collected on 2026-12-08. Roots: express 5.3.0, body-parser 2.2.0, requests
 serde_json 1.0.133.
 
 `dataset.json` is the enriched raw data. `manifest.json` hashes every generated
-file except the HTTP cache, which is not committed. `scripts/verify_reproducible.sh`
-re-analyzes this directory offline and checks that the outputs are unchanged.
+file except the HTTP cache, which is not committed. `dashboard.html` is the
+interactive view of the same analysis and opens directly from disk.
+`scripts/verify_reproducible.sh` re-analyzes this directory offline and checks
+that the outputs are unchanged.
 
 To recollect with the same cache on a machine that has it:
 
@@ -37,7 +39,8 @@ A single-root run used for the Syft and GUAC integrations.
 - `sbom/comparison.json` compares the graph with the SBOM.
 - `guac/flask.cdx.json` is the exported CycloneDX 1.5 document.
 - `guac/verification.json` is the result of ingesting that document into GUAC
-  v1.1.0 and querying it back.
+  v1.1.0 and querying it back; `scripts/run_guac.sh` regenerates it when the
+  GUAC binaries are installed.
 
 The scanner environment adds extras (`pip`, `requests`, and its dependencies);
 none of the expected Flask packages is missing. See `docs/guac-syft.md`.

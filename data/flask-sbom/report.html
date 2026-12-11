@@ -49,6 +49,11 @@
 <h2>Question 3: which weak packages are shared?</h2>
 <p>No weak package version appears in more than one root in this run.</p>
 <p>Sharing is counted per root dependency tree. The same version reached through two paths in one tree counts once; that is deliberate, because one upgrade can address both paths.</p>
+<h3>Concentration of shared weakness</h3>
+<p>No weak package is shared between roots in this run.</p>
+<h3>Risk bands</h3>
+<p>Bands are descriptive buckets over unique package versions, not statistical boundaries. Unknown is kept separate and is never counted as healthy.</p>
+<table><thead><tr><th>Band</th><th>Package versions</th><th>Weak</th><th>Vulnerable</th><th>Root reach</th></tr></thead><tbody><tr><td>Critical</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Low</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Moderate</td><td>3</td><td>0</td><td>0</td><td>3</td></tr><tr><td>Healthy</td><td>2</td><td>0</td><td>0</td><td>2</td></tr><tr><td>Unknown</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>
 <h2>Threshold sensitivity</h2>
 <p>The low-score cut-off is a design choice, so the result is shown across a grid. <code>low</code> counts only Scorecard scores below the cut-off; <code>weak</code> also includes public advisories, which do not move with the threshold.</p>
 <table><thead><tr><th>Low cut-off</th><th>Low observations</th><th>Low rate</th><th>Weak observations</th><th>Weak rate</th></tr></thead><tbody><tr><td>3.0</td><td>0</td><td>0.0%</td><td>0</td><td>0.0%</td></tr><tr><td>4.0</td><td>0</td><td>0.0%</td><td>0</td><td>0.0%</td></tr><tr><td>5.0</td><td>0</td><td>0.0%</td><td>0</td><td>0.0%</td></tr><tr><td>6.0</td><td>2</td><td>33.3%</td><td>2</td><td>33.3%</td></tr><tr><td>7.0</td><td>3</td><td>50.0%</td><td>3</td><td>50.0%</td></tr><tr><td>8.0</td><td>5</td><td>83.3%</td><td>5</td><td>83.3%</td></tr></tbody></table>

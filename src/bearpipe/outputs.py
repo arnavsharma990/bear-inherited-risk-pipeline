@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .util import fmt_score, ensure_dir, sha256_json, write_json
+from .dashboard import render_dashboard
 
 CSV_SCHEMAS = {
     "ecosystem_summary.csv": [
@@ -29,17 +30,22 @@ CSV_SCHEMAS = {
         "ecosystem",
         "status",
         "root_score",
+        "root_band",
         "root_repo",
         "dependencies",
         "direct",
         "transitive",
         "known_scores",
         "unknown_scores",
+        "unknown_rate",
         "low_scores",
         "vulnerable",
         "weak",
         "weak_rate",
         "hidden_weak",
+        "hidden_weak_rate",
+        "median_dep_score",
+        "worst_dep_score",
         "max_depth",
         "truncated",
     ],
@@ -108,6 +114,28 @@ CSV_SCHEMAS = {
         "low_rate",
         "weak_rate",
     ],
+    "risk_bands.csv": [
+        "band",
+        "label",
+        "min",
+        "max",
+        "packages",
+        "weak",
+        "vulnerable",
+        "roots",
+    ],
+    "concentration.csv": [
+        "purl",
+        "ecosystem",
+        "name",
+        "version",
+        "score",
+        "vulns",
+        "roots",
+        "cumulative_roots",
+        "share",
+        "cumulative_share",
+    ],
 }
 
 MISSING = ""
@@ -165,6 +193,8 @@ def render_markdown(dataset: dict[str, Any], analysis: dict[str, Any]) -> str:
     checks = analysis["checks"]
     roots = analysis["roots"]
     shared_weak = analysis["shared_weak"]
+    bands = analysis["bands"]
+    concentration = analysis["concentration"]
     missing = analysis["missing"]
     depths = analysis["depths"]
     threshold_rows = analysis["thresholds"]
@@ -349,6 +379,48 @@ def render_markdown(dataset: dict[str, Any], analysis: dict[str, Any]) -> str:
         "Sharing is counted per root dependency tree. The same version reached through two paths in one "
         "tree counts once; that is deliberate, because one upgrade can address both paths."
     )
+    lines.append("")
+    lines.append("### Concentration of shared weakness")
+    lines.append("")
+    if concentration:
+        lines.append(
+            f"The top 10 shared weak packages account for {_rate(summary.get('top10_shared_weak_share'))} "
+            f"of the {summary.get('shared_weak_root_edges', 0)} shared-root weak exposures. "
+            "A small set of upgrades would reach many trees."
+        )
+        lines.append("")
+        rows = [
+            [
+                f"`{row['name']}@{row['version']}`",
+                row["ecosystem"],
+                fmt_score(row["score"]),
+                str(row["roots"]),
+                _rate(row["cumulative_share"]),
+            ]
+            for row in concentration[:8]
+        ]
+        lines.append(_md_table(["Package", "Ecosystem", "Score", "Roots", "Cumulative share"], rows))
+    else:
+        lines.append("No weak package is shared between roots in this run.")
+    lines.append("")
+    lines.append("### Risk bands")
+    lines.append("")
+    lines.append(
+        "Bands are descriptive buckets over unique package versions, not statistical boundaries. "
+        "Unknown is kept separate and is never counted as healthy."
+    )
+    lines.append("")
+    rows = [
+        [
+            row["label"],
+            str(row["packages"]),
+            str(row["weak"]),
+            str(row["vulnerable"]),
+            str(row["roots"]),
+        ]
+        for row in bands
+    ]
+    lines.append(_md_table(["Band", "Package versions", "Weak", "Vulnerable", "Root reach"], rows))
     lines.append("")
 
     lines.append("## Threshold sensitivity")
@@ -560,6 +632,8 @@ def write_outputs(dataset: dict[str, Any], analysis: dict[str, Any], out_dir: Pa
             "depth_distribution.csv": analysis["depths"],
             "missing_data.csv": analysis["missing"],
             "threshold_sensitivity.csv": analysis["thresholds"],
+            "risk_bands.csv": analysis["bands"],
+            "concentration.csv": analysis["concentration"],
         }[name]
         write_csv(tables_dir / name, source, columns)
 
@@ -570,6 +644,10 @@ def write_outputs(dataset: dict[str, Any], analysis: dict[str, Any], out_dir: Pa
     (out_dir / "report.md").write_text(markdown, encoding="utf-8")
     (out_dir / "report.html").write_text(
         _md_to_html(markdown, "Inherited supply-chain risk pilot"),
+        encoding="utf-8",
+    )
+    (out_dir / "dashboard.html").write_text(
+        render_dashboard(dataset, analysis),
         encoding="utf-8",
     )
 

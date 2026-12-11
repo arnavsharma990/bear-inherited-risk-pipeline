@@ -82,6 +82,33 @@ Depth is the shortest path from the root. Hidden risk is the share that only app
 
 Sharing is counted per root dependency tree. The same version reached through two paths in one tree counts once; that is deliberate, because one upgrade can address both paths.
 
+### Concentration of shared weakness
+
+The top 10 shared weak packages account for 58.8% of the 34 shared-root weak exposures. A small set of upgrades would reach many trees.
+
+| Package | Ecosystem | Score | Roots | Cumulative share |
+| --- | --- | --- | --- | --- |
+| `quote@1.0.47` | Cargo | 4.3 | 2 | 5.9% |
+| `bytes@3.1.2` | npm | 2.8 | 2 | 11.8% |
+| `debug@4.4.3` | npm | 2.8 | 2 | 17.6% |
+| `depd@2.0.0` | npm | 2.8 | 2 | 23.5% |
+| `ee-first@1.1.1` | npm | 2.0 | 2 | 29.4% |
+| `function-bind@1.1.2` | npm | 4.5 | 2 | 35.3% |
+| `generator-function@2.0.1` | npm | 3.1 | 2 | 41.2% |
+| `get-intrinsic@1.3.1` | npm | 3.8 | 2 | 47.1% |
+
+### Risk bands
+
+Bands are descriptive buckets over unique package versions, not statistical boundaries. Unknown is kept separate and is never counted as healthy.
+
+| Band | Package versions | Weak | Vulnerable | Root reach |
+| --- | --- | --- | --- | --- |
+| Critical | 9 | 9 | 0 | 16 |
+| Low | 32 | 32 | 0 | 42 |
+| Moderate | 42 | 1 | 1 | 55 |
+| Healthy | 21 | 0 | 0 | 26 |
+| Unknown | 19 | 0 | 0 | 33 |
+
 ## Threshold sensitivity
 
 The low-score cut-off is a design choice, so the result is shown across a grid. `low` counts only Scorecard scores below the cut-off; `weak` also includes public advisories, which do not move with the threshold.

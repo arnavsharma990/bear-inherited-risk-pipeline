@@ -53,6 +53,22 @@ No weak package version appears in more than one root in this run.
 
 Sharing is counted per root dependency tree. The same version reached through two paths in one tree counts once; that is deliberate, because one upgrade can address both paths.
 
+### Concentration of shared weakness
+
+No weak package is shared between roots in this run.
+
+### Risk bands
+
+Bands are descriptive buckets over unique package versions, not statistical boundaries. Unknown is kept separate and is never counted as healthy.
+
+| Band | Package versions | Weak | Vulnerable | Root reach |
+| --- | --- | --- | --- | --- |
+| Critical | 0 | 0 | 0 | 0 |
+| Low | 0 | 0 | 0 | 0 |
+| Moderate | 3 | 0 | 0 | 3 |
+| Healthy | 2 | 0 | 0 | 2 |
+| Unknown | 1 | 0 | 0 | 1 |
+
 ## Threshold sensitivity
 
 The low-score cut-off is a design choice, so the result is shown across a grid. `low` counts only Scorecard scores below the cut-off; `weak` also includes public advisories, which do not move with the threshold.

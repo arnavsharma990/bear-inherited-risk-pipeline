@@ -53,6 +53,18 @@ def test_config_hash_is_stable() -> None:
     assert config_hash(config) == config_hash(config)
 
 
+def test_committed_pilot_config_loads() -> None:
+    from pathlib import Path
+
+    from bearpipe.config import load_config
+
+    path = Path(__file__).resolve().parents[1] / "config" / "pilot-2026-12.json"
+    config = load_config(path)
+    assert len(config["roots"]) == 8
+    assert {root["system"] for root in config["roots"]} == {"NPM", "PYPI", "MAVEN", "CARGO"}
+    assert all(root["supported_graph"] for root in config["roots"])
+
+
 def test_deterministic_sample_is_stable_and_balanced() -> None:
     candidates = [
         {"system": "NPM", "name": "a", "version": "1"},

@@ -70,7 +70,7 @@ The script starts `guacgql` on port 18787, ingests with `guacone collect files`,
 and queries the GraphQL endpoint. It writes `verification.json` and exits
 non-zero if any expected package or edge is missing.
 
-Committed result for the Flask export:
+Committed result for the Flask export (`scripts/run_guac.sh` regenerates `verification.json`):
 
 ```json
 {

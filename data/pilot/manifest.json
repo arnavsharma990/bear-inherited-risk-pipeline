@@ -1,6 +1,11 @@
 {
   "files": [
     {
+      "path": "dashboard.html",
+      "bytes": 260688,
+      "sha256": "c9e02d3d457fc5f9ec8bab5e80493f3c77b8e3cef5434e46795ed81cd3fc63c9"
+    },
+    {
       "path": "dataset.json",
       "bytes": 594944,
       "sha256": "6b6bbeb55b9b3c866e9ccce6fe6ee9e2c9fda9ef48cfca008920622f7f746734"
@@ -12,13 +17,13 @@
     },
     {
       "path": "report.html",
-      "bytes": 10725,
-      "sha256": "6e0040d32ce4192b9811b801789b11e259387a293bd5d495b3795c7ae3038f7e"
+      "bytes": 12367,
+      "sha256": "177bf62e0c7609ef785491ee083943beb8afb64c54d1220ae0ffbc4c69a875a6"
     },
     {
       "path": "report.md",
-      "bytes": 7274,
-      "sha256": "9315dd37e57a001bac6fb312173a2b56a05c1707f5574845de9c449b66a32772"
+      "bytes": 8315,
+      "sha256": "16b0e5d41375976e3889a49386514578288f138ee6b855541ec40481b9793377"
     },
     {
       "path": "run_metadata.json",
@@ -27,8 +32,8 @@
     },
     {
       "path": "summary.json",
-      "bytes": 2804,
-      "sha256": "cabf359cb86e2fa0f84d300a235eca18e8c87eaeed45d2f6a8ff231e20bfe937"
+      "bytes": 2999,
+      "sha256": "5cc3cd9db40e9917a57ae3e5000898d701e660c05eb5d227fa0205beabfad00c"
     },
     {
       "path": "tables/check_prevalence.csv",
@@ -39,6 +44,11 @@
       "path": "tables/check_prevalence_by_ecosystem.csv",
       "bytes": 6104,
       "sha256": "28b57a56fe2f9df5925352b4c36294449e667bb218366a72927e6aef6665e125"
+    },
+    {
+      "path": "tables/concentration.csv",
+      "bytes": 1720,
+      "sha256": "9ea250a1c713f82927679e6efd8d06a72122ea4f145bb8b07b569b4710f801cb"
     },
     {
       "path": "tables/depth_distribution.csv",
@@ -61,9 +71,14 @@
       "sha256": "521493825d6ae9231348e110b41d37829860b16b24e87bf1a217270e53799ea3"
     },
     {
+      "path": "tables/risk_bands.csv",
+      "bytes": 217,
+      "sha256": "17ea6dd7329bcd4696d4b375004e6aa642d9b9a04f12ec7c2d396bda9c76d9fa"
+    },
+    {
       "path": "tables/roots.csv",
-      "bytes": 1080,
-      "sha256": "d93da22842b79fa24c80d76a8a5b35ae4cebbce6ea0c4dbebf3ab26b8ac3a744"
+      "bytes": 1444,
+      "sha256": "7ce3ae5e9ef8e79490df74ee67521830db680745b51bf28db00c119a0857d0fa"
     },
     {
       "path": "tables/shared_packages.csv",

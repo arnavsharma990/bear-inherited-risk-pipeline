@@ -31,6 +31,15 @@
   "scorecard_date_max": "2026-11-30",
   "shared_packages": 0,
   "shared_weak_packages": 0,
+  "shared_weak_root_edges": 0,
+  "top10_shared_weak_share": null,
+  "risk_bands": {
+    "critical": 0,
+    "low": 0,
+    "moderate": 3,
+    "healthy": 2,
+    "unknown": 1
+  },
   "checks_below_low": [],
   "checks_min_applicable": 10,
   "checks_excluded_small_denominator": 14,

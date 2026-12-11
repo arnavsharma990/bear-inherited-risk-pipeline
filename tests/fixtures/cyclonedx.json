@@ -5,23 +5,15 @@
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:npm/direct-weak@1.0.0",
       "name": "direct-weak",
       "version": "1.0.0",
       "purl": "pkg:npm/direct-weak@1.0.0"
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/extra@9.9.9",
-      "name": "extra",
-      "version": "9.9.9",
-      "purl": "pkg:npm/extra@9.9.9"
-    }
-  ],
-  "dependencies": [
-    {
-      "ref": "pkg:npm/direct-weak@1.0.0",
-      "dependsOn": []
+      "name": "other",
+      "version": "2.0.0",
+      "purl": "pkg:npm/other@2.0.0"
     }
   ]
 }

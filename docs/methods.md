@@ -69,6 +69,13 @@ and `W` those with either signal.
 - Check prevalence: repositories where the check score is below threshold,
   divided by repositories where the check is applicable
 - Interval: Wilson score interval at 95%, shown because the sample is small
+- Risk band: a descriptive bucket of the overall score
+  (critical < 3, low 3–5, moderate 5–7, healthy ≥ 7, unknown). Bands are
+  reporting labels, not statistical boundaries.
+- Concentration: shared weak packages ranked by the number of root trees that
+  reach them, with the cumulative share of shared-root exposures. It answers
+  "how much of the shared problem comes from how few packages?" without
+  claiming the packages are interchangeable.
 
 `W` is a union: a package that is both low-scoring and vulnerable counts once.
 
@@ -134,9 +141,14 @@ Every run writes:
 - `manifest.json`: byte size and sha256 for every output except the cache.
 - `dataset.json`: the enriched graph, cards, advisories, and version metadata.
 
+`dashboard.html` is generated from the same analysis object as the CSV tables.
+It embeds the analysis and the per-root graph payload in one file, makes no
+network requests, and can be opened from `file://`. It is deterministic: the
+committed run reproduces byte-for-byte.
+
 `scripts/verify_reproducible.sh` copies the committed pilot, removes its cache,
-runs `bearpipe analyze` offline, and compares the outputs byte-for-byte. The
-committed run passes.
+runs `bearpipe analyze` offline, and compares the outputs byte-for-byte,
+including `dashboard.html`. The committed run passes.
 
 ## Validation performed
 

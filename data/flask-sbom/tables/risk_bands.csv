@@ -1,0 +1,6 @@
+band,label,min,max,packages,weak,vulnerable,roots
+critical,Critical,0.0,3.0,0,0,0,0
+low,Low,3.0,5.0,0,0,0,0
+moderate,Moderate,5.0,7.0,3,0,0,3
+healthy,Healthy,7.0,10.0,2,0,0,2
+unknown,Unknown,,,1,0,0,1

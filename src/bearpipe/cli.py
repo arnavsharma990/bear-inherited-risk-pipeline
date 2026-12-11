@@ -10,8 +10,8 @@ from . import __version__
 from .analysis import analyze
 from .collect import collect
 from .config import ConfigError, load_config
+from .dashboard import render_dashboard
 from .outputs import write_outputs
-from .purl import purl
 from .sample import deterministic_sample
 from .sbom import compare, load_sbom, write_cyclonedx
 from .util import read_json, write_json
@@ -46,6 +46,22 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     result = analyze(dataset, low_score=low, good_score=good)
     write_outputs(dataset, result, data_dir)
     print(json.dumps(result["summary"], indent=2))
+    return 0
+
+
+def cmd_dashboard(args: argparse.Namespace) -> int:
+    data_dir = Path(args.data)
+    dataset = _load_dataset(data_dir)
+    settings = dataset.get("config", {}).get("settings", {})
+    result = analyze(
+        dataset,
+        low_score=args.low_score if args.low_score is not None else float(settings.get("low_score", 5.0)),
+        good_score=args.good_score if args.good_score is not None else float(settings.get("good_score", 7.0)),
+    )
+    out = Path(args.out) if args.out else data_dir / "dashboard.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_dashboard(dataset, result), encoding="utf-8")
+    print(f"wrote {out}")
     return 0
 
 
@@ -116,6 +132,13 @@ def build_parser() -> argparse.ArgumentParser:
     analyze_parser.add_argument("--low-score", type=float, default=None)
     analyze_parser.add_argument("--good-score", type=float, default=None)
     analyze_parser.set_defaults(func=cmd_analyze)
+
+    dashboard_parser = sub.add_parser("dashboard", help="regenerate the interactive dashboard")
+    dashboard_parser.add_argument("--data", required=True)
+    dashboard_parser.add_argument("--out", default=None)
+    dashboard_parser.add_argument("--low-score", type=float, default=None)
+    dashboard_parser.add_argument("--good-score", type=float, default=None)
+    dashboard_parser.set_defaults(func=cmd_dashboard)
 
     run_parser = sub.add_parser("run", help="collect and analyze in one step")
     run_parser.add_argument("--config", required=True)

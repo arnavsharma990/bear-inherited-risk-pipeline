@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import statistics
 from collections import defaultdict
 from typing import Any, Iterable
 
@@ -8,6 +9,23 @@ from typing import Any, Iterable
 LOW_DEFAULT = 5.0
 CHECK_MIN_APPLICABLE = 10
 THRESHOLD_GRID = (3.0, 4.0, 5.0, 6.0, 7.0, 8.0)
+
+# Reporting bands. They are descriptive buckets, not statistical boundaries.
+SCORE_BANDS = (
+    ("critical", "Critical", 0.0, 3.0),
+    ("low", "Low", 3.0, 5.0),
+    ("moderate", "Moderate", 5.0, 7.0),
+    ("healthy", "Healthy", 7.0, 10.01),
+)
+
+
+def score_band(score: float | None) -> str:
+    if score is None:
+        return "unknown"
+    for band, _label, low, high in SCORE_BANDS:
+        if low <= score < high:
+            return band
+    return "unknown"
 
 # Scorecard checks that are frequently not applicable. Kept for readable output.
 CHECK_LABELS = {
@@ -190,23 +208,31 @@ def analyze(dataset: dict[str, Any], low_score: float = LOW_DEFAULT, good_score:
         low = [node for node in deps if node.get("score") is not None and node["score"] < low_score]
         vuln = [node for node in deps if node.get("osv", {}).get("ids_union")]
         known = [node for node in deps if node.get("score") is not None]
+        known = [node for node in deps if node.get("score") is not None]
+        known_dep_scores = sorted(node["score"] for node in known)
+        root_score = (root_node or {}).get("score")
         root_rows.append(
             {
                 "root": root_purl,
                 "ecosystem": ecosystem,
                 "status": root.get("status"),
-                "root_score": (root_node or {}).get("score"),
+                "root_score": root_score,
+                "root_band": score_band(root_score),
                 "root_repo": (root_node or {}).get("repo", {}).get("repo") if root_node else None,
                 "dependencies": len(deps),
                 "direct": sum(1 for node in deps if node.get("depth") == 1),
                 "transitive": sum(1 for node in deps if (node.get("depth") or 0) >= 2),
                 "known_scores": len(known),
                 "unknown_scores": len(deps) - len(known),
+                "unknown_rate": (len(deps) - len(known)) / len(deps) if deps else None,
                 "low_scores": len(low),
                 "vulnerable": len(vuln),
                 "weak": len(weak),
                 "weak_rate": len(weak) / len(deps) if deps else None,
                 "hidden_weak": len(hidden),
+                "hidden_weak_rate": len(hidden) / len(deps) if deps else None,
+                "median_dep_score": statistics.median(known_dep_scores) if known_dep_scores else None,
+                "worst_dep_score": known_dep_scores[0] if known_dep_scores else None,
                 "max_depth": max((node.get("depth") or 0 for node in deps), default=0),
                 "truncated": bool(root.get("graph", {}).get("truncated")),
             }
@@ -284,6 +310,64 @@ def analyze(dataset: dict[str, Any], low_score: float = LOW_DEFAULT, good_score:
         key=lambda row: (-row["roots"], row["purl"]),
     )
     shared_weak = [row for row in shared if row["weak"]]
+
+    band_rows: list[dict[str, Any]] = []
+    for band, label, low_bound, high_bound in SCORE_BANDS:
+        members = [
+            row
+            for row in package_rows
+            if row["score"] is not None and low_bound <= row["score"] < high_bound
+        ]
+        band_rows.append(
+            {
+                "band": band,
+                "label": label,
+                "min": low_bound,
+                "max": min(high_bound, 10.0),
+                "packages": len(members),
+                "weak": sum(1 for row in members if row["weak"]),
+                "vulnerable": sum(1 for row in members if row["vulns"]),
+                "roots": sum(row["roots"] for row in members),
+            }
+        )
+    unknown_members = [row for row in package_rows if row["score"] is None]
+    band_rows.append(
+        {
+            "band": "unknown",
+            "label": "Unknown",
+            "min": None,
+            "max": None,
+            "packages": len(unknown_members),
+            "weak": sum(1 for row in unknown_members if row["weak"]),
+            "vulnerable": sum(1 for row in unknown_members if row["vulns"]),
+            "roots": sum(row["roots"] for row in unknown_members),
+        }
+    )
+
+    # How concentrated is shared weakness? One root can reach the same package
+    # through several paths, but the package is counted once per root.
+    shared_root_edges = sum(row["roots"] for row in shared_weak)
+    concentration: list[dict[str, Any]] = []
+    cumulative = 0
+    for row in shared_weak:
+        cumulative += row["roots"]
+        concentration.append(
+            {
+                "purl": row["purl"],
+                "ecosystem": row["ecosystem"],
+                "name": row["name"],
+                "version": row["version"],
+                "score": row["score"],
+                "vulns": row["vulns"],
+                "roots": row["roots"],
+                "cumulative_roots": cumulative,
+                "share": row["roots"] / shared_root_edges if shared_root_edges else None,
+                "cumulative_share": cumulative / shared_root_edges if shared_root_edges else None,
+            }
+        )
+    top10_share = concentration[9]["cumulative_share"] if len(concentration) >= 10 else (
+        concentration[-1]["cumulative_share"] if concentration else None
+    )
 
     ecosystem_rows: list[dict[str, Any]] = []
     for ecosystem in sorted({row["ecosystem"] for row in root_rows}):
@@ -398,6 +482,9 @@ def analyze(dataset: dict[str, Any], low_score: float = LOW_DEFAULT, good_score:
         "scorecard_date_max": dates[-1] if dates else None,
         "shared_packages": len(shared),
         "shared_weak_packages": len(shared_weak),
+        "shared_weak_root_edges": shared_root_edges,
+        "top10_shared_weak_share": top10_share,
+        "risk_bands": {row["band"]: row["packages"] for row in band_rows},
         "checks_below_low": checks_report[:5],
         "checks_min_applicable": CHECK_MIN_APPLICABLE,
         "checks_excluded_small_denominator": len(check_overall) - len(checks_report),
@@ -412,6 +499,8 @@ def analyze(dataset: dict[str, Any], low_score: float = LOW_DEFAULT, good_score:
         "packages": package_rows,
         "shared": shared,
         "shared_weak": shared_weak,
+        "bands": band_rows,
+        "concentration": concentration,
         "checks": check_overall,
         "checks_by_ecosystem": check_by_eco,
         "ecosystems": ecosystem_rows,

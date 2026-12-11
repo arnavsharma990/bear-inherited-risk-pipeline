@@ -4,23 +4,63 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bearpipe"
-version = "0.1.0"
-description = "Reproducible inherited supply-chain risk analysis for the OpenSSF BEAR project"
+description = "Reproducible inherited supply-chain risk analysis for OpenSSF BEAR"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Arnav Sharma" }]
+keywords = ["supply-chain", "security", "scorecard", "osv", "sbom", "bear"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
 dependencies = []
+dynamic = ["version"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
 
 [project.scripts]
 bearpipe = "bearpipe.cli:main"
 
+[tool.setuptools]
+package-dir = { "" = "src" }
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+bearpipe = ["py.typed"]
+
+[tool.setuptools.dynamic]
+version = { attr = "bearpipe.__version__" }
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 addopts = "-q"
+
+[tool.coverage.run]
+source = ["bearpipe"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]

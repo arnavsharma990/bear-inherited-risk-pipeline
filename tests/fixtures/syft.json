@@ -3,16 +3,13 @@
     {
       "name": "direct-weak",
       "version": "1.0.0",
-      "purl": "pkg:npm/direct-weak@1.0.0",
-      "type": "npm"
+      "type": "npm",
+      "purl": "pkg:npm/direct-weak@1.0.0"
     },
     {
-      "name": "nopurl",
+      "name": "unpurlable",
       "version": "2.0.0",
-      "type": "unknown"
-    },
-    {
-      "name": "bad"
+      "type": "python"
     }
   ]
 }
